@@ -144,16 +144,15 @@ class _PlaceDetailSheet extends StatelessWidget {
   //   3. Photo: the vibe check
   //   4. Stat bar: price, setting and capacity at a glance
   //   5. Good for, then Amenities
-  //   6. About — temporarily hidden (house rules such as time limits live here)
+  //   6. About (house rules such as time limits live here)
   //   7. Details: address, then the expandable hours, in one grouped card
   @override
   Widget build(BuildContext context) {
     final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
-    // TODO: restore this local with the About section below.
-    // final description = copy.isTagalog
-    //     ? place.descriptionTl
-    //     : place.descriptionEn;
+    final description = copy.isTagalog
+        ? place.descriptionTl
+        : place.descriptionEn;
     final address = place.address;
     final capacity = place.capacityNote?.trim();
     final capacityText = (capacity == null || capacity.isEmpty)
@@ -336,12 +335,11 @@ class _PlaceDetailSheet extends StatelessWidget {
                         ],
                 ),
 
-                // 6. About — temporarily hidden. Restore this block and the
-                //    `description` local in build() when the copy is ready.
-                // if (description.trim().isNotEmpty) ...[
-                //   _SectionTitle(copy.get('about'), top: 20),
-                //   Text(description, style: textTheme.bodyMedium),
-                // ],
+                // 6. Plain-text description, no alert-style banner.
+                if (description.trim().isNotEmpty) ...[
+                  _SectionTitle(copy.get('about'), top: 20),
+                  Text(description, style: textTheme.bodyMedium),
+                ],
 
                 // 7. Address and hours share one grouped card. The address
                 // stays first so expanding the full week below it cannot push

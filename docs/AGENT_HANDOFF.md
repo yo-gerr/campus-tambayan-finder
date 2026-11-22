@@ -4,6 +4,13 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-22 — Restored the About section in place details
+
+- Uncommented the About heading and description block in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) and its `description` local, and reverted the ordering comment. This resolves the temporary hide recorded below; no commented-out code remains for that section. No copy-key changes were needed — `about` was already defined in both languages.
+- No test changes: no test asserted the section's absence, and the copy-key guard test from earlier still covers the key. A direct widget test for the About section remains optional.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
+
 ### 2026-11-22 — Temporarily hid the About section in place details
 
 - Commented out the About heading and description in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart), plus their `description` local (otherwise an unused-variable warning), with TODOs marking how to restore them. The ordering comment marks item 6 as temporarily hidden, and a stale comment about the Hours row sharing the status wording was corrected.
