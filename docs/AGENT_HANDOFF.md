@@ -4,6 +4,14 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-11 — Updated client initial seed and added seating capacity display
+
+- Added `capacityNote` string field to [`Place`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place.dart) model and displayed seating capacity (e.g. `20 Pax`, `100 Pax`) under facts on [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart).
+- Replaced sample places in [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) with the 4 approved client establishments from [`DATA_FROM_CLIENT.MD`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/DATA_FROM_CLIENT.MD): **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, and **Nganibaya Eatery** (*Izza Snack excluded pending display permission*).
+- Updated [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) schema and master setup SQL query.
+- Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading client establishment photos when available.
+
 ### 2026-11-11 — Replaced the Android launcher icon with the client badge
 
 - Added `flutter_launcher_icons` (dev-only) and configured it in `pubspec.yaml` with `android: true`, `ios: false`: **black logo on a white background**, legacy mipmaps from a derived `assets/brand/app_icon_legacy.png` (white-backed `logo_black.png`, logo at 67% of a 1024 px canvas, generated with a one-off System.Drawing pass), adaptive foreground from `logo_black.png` itself, `adaptive_icon_background: "#FFFFFF"`.

@@ -22,6 +22,7 @@ class Place implements PlaceLike {
     this.locationVerified = false,
     this.photoUrl,
     this.photoAsset,
+    this.capacityNote,
     this.photos = const [],
   });
 
@@ -105,6 +106,9 @@ class Place implements PlaceLike {
   /// the original single-photo fields as the card image.
   final List<PlaceGalleryPhoto> photos;
 
+  /// Optional seating capacity note (e.g. "20 Pax", "100 Pax").
+  final String? capacityNote;
+
   PlaceGalleryPhoto? get coverPhoto {
     for (final photo in photos) {
       if (photo.isCover) return photo;
@@ -139,6 +143,7 @@ class Place implements PlaceLike {
     'locationVerified': locationVerified,
     'photoUrl': photoUrl,
     'photoAsset': photoAsset,
+    'capacityNote': capacityNote,
     'photos': photos.map((photo) => photo.toJson()).toList(growable: false),
   };
 
@@ -170,6 +175,7 @@ class Place implements PlaceLike {
           json['locationVerified'] == true || json['location_verified'] == true,
       photoUrl: _optionalText(json['photoUrl']),
       photoAsset: _optionalText(json['photoAsset']),
+      capacityNote: _optionalText(json['capacityNote'] ?? json['capacity_note']),
       photos: _photos(json['place_photos'] ?? json['photos']),
     );
   }

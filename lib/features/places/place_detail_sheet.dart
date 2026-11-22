@@ -152,19 +152,33 @@ class _PlaceDetailSheet extends StatelessWidget {
         label: copy.get('setting'),
         value: copy.get(place.setting),
       ),
+      if (place.capacityNote != null)
+        _FactTile(
+          icon: Icons.groups_outlined,
+          label: copy.get('capacity'),
+          value: place.capacityNote!,
+        ),
     ];
     // Stack the tiles when the user runs a large system font.
     final large = AppLayout.of(context).usesLargeText;
     if (large) {
-      return Column(children: [tiles[0], const SizedBox(height: 10), tiles[1]]);
+      return Column(
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            tiles[i],
+          ],
+        ],
+      );
     }
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: tiles[0]),
-          const SizedBox(width: 10),
-          Expanded(child: tiles[1]),
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(child: tiles[i]),
+          ],
         ],
       ),
     );

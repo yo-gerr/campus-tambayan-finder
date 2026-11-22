@@ -43,7 +43,8 @@ create table if not exists public.places (
   "mapX" double precision,
   "mapY" double precision,
   "photoUrl" text,
-  "photoAsset" text
+  "photoAsset" text,
+  "capacityNote" text
 );
 
 alter table public.places enable row level security;

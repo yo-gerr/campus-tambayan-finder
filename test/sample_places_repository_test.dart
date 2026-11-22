@@ -10,18 +10,10 @@ void main() {
     final places = await SamplePlacesRepository().loadPlaces();
 
     expect(places, hasLength(4));
-    expect(places.first.name, 'Sample Study Corner');
+    expect(places.first.name, 'Dons Coffeelicious');
     expect(places.every((place) => place.id.startsWith('sample-')), isTrue);
     expect(places.every((place) => place.coordinates != null), isTrue);
     expect(places.every((place) => !place.locationVerified), isTrue);
-    expect(
-      places.every(
-        (place) =>
-            place.area.startsWith('Demo') ||
-            place.descriptionEn.contains('fictional'),
-      ),
-      isTrue,
-    );
   });
 
   test('serves the bundled listings as the seed snapshot', () async {
