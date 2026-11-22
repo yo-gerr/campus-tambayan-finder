@@ -10,6 +10,7 @@ import 'package:campus_tambayan_finder/features/places/opening_hours.dart';
 import 'package:campus_tambayan_finder/features/places/place.dart';
 import 'package:campus_tambayan_finder/features/places/place_card.dart';
 import 'package:campus_tambayan_finder/features/places/place_categories.dart';
+import 'package:campus_tambayan_finder/features/places/place_detail_sheet.dart';
 import 'package:campus_tambayan_finder/features/places/place_photo.dart';
 import 'package:campus_tambayan_finder/features/places/places_repository.dart';
 
@@ -131,7 +132,7 @@ void main() {
 
     expect(
       tester.widget<PlacePhotoGallery>(find.byType(PlacePhotoGallery)).height,
-      112,
+      72,
     );
     expect(find.text('Estimated\nspend'), findsOneWidget);
     expect(find.textContaining('DEMO CONTENT', skipOffstage: false), findsNothing);
@@ -181,6 +182,10 @@ void main() {
       100,
       scrollable: detailScrollable,
     );
+    // The hours row is near the end of the list; lift it clear of the
+    // pinned Directions bar before tapping.
+    await tester.drag(detailScrollable, const Offset(0, -120));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('See full week'));
     await tester.pumpAndSettle();
     expect(find.text('Monday'), findsOneWidget);
@@ -194,6 +199,195 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
+  });
+
+  Future<void> pumpDetail(WidgetTester tester, Place place) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => FilledButton(
+              onPressed: () => showPlaceDetails(
+                context: context,
+                place: place,
+                copy: const AppCopy(AppLanguage.english),
+                launchDirections: (uri) async => true,
+                // Monday 10:00 AM in Manila.
+                now: DateTime.utc(2026, 11, 23, 2),
+              ),
+              child: const Text('Open details'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open details'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('detail flow shows a time summary and capacity stat', (
+    tester,
+  ) async {
+    const capacityNote = '60–70 Pax';
+    const place = Place(
+      id: 'detail-flow-place',
+      name: 'Detail Flow Place',
+      category: 'coffee',
+      area: 'Malinta',
+      address: '0303 Maysan Rd., Malinta, Valenzuela City',
+      descriptionEn: 'A place for checking the detail flow.',
+      descriptionTl: 'Lugar para masubukan ang daloy ng detalye.',
+      priceMin: 50,
+      priceMax: 120,
+      hours: '8:00 AM–8:00 PM',
+      openingHours: OpeningHours({
+        DateTime.monday: DayHours(openMinutes: 480, closeMinutes: 1200),
+      }),
+      amenities: ['wifi'],
+      setting: 'indoor',
+      activities: ['study'],
+      capacityNote: capacityNote,
+    );
+
+    await pumpDetail(tester, place);
+
+    expect(
+      tester.widget<Text>(find.byKey(const Key('place-open-detail'))).data,
+      'Closes 8:00 PM',
+    );
+    // The top is the only place that states status; the Hours row is a pure
+    // disclosure and must not repeat it or add a "Today:" line.
+    expect(find.text('Closes 8:00 PM'), findsOneWidget);
+    expect(find.textContaining('Today:'), findsNothing);
+
+    expect(find.byKey(const Key('place-stat-0')), findsOneWidget);
+    expect(find.byKey(const Key('place-stat-1')), findsOneWidget);
+    expect(find.byKey(const Key('place-stat-2')), findsOneWidget);
+    expect(find.text('Capacity'), findsOneWidget);
+    expect(find.text(capacityNote), findsOneWidget);
+
+    final detailList = find.byKey(const Key('place-detail-list'));
+    final detailScrollable = find.descendant(
+      of: detailList,
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.text('See full week'),
+      100,
+      scrollable: detailScrollable,
+    );
+    await tester.drag(detailScrollable, const Offset(0, -120));
+    await tester.pumpAndSettle();
+
+    final addressFinder = find.byKey(const Key('place-detail-address'));
+    final hoursFinder = find.byKey(const Key('place-detail-hours'));
+    final addressTop = tester.getTopLeft(addressFinder).dy;
+    expect(addressTop, lessThan(tester.getTopLeft(hoursFinder).dy));
+
+    await tester.tap(find.text('See full week'));
+    await tester.pumpAndSettle();
+    expect(find.text('Monday'), findsOneWidget);
+    expect(find.text('Hide'), findsOneWidget);
+    expect(find.textContaining('Today:'), findsNothing);
+    // The expanded week must not push the address down the sheet.
+    expect(tester.getTopLeft(addressFinder).dy, closeTo(addressTop, 1));
+  });
+
+  testWidgets('stat values align at 320px with a wrapped price label', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const place = Place(
+      id: 'narrow-stats-place',
+      name: 'Narrow Stats Place',
+      category: 'coffee',
+      area: 'Malinta',
+      descriptionEn: 'A place with the longest sample capacity note.',
+      descriptionTl: 'Lugar na may pinakamahabang tala ng kapasidad.',
+      priceMin: 30,
+      priceMax: 150,
+      hours: '8:00 AM–8:00 PM',
+      amenities: ['wifi'],
+      setting: 'indoor',
+      activities: ['study'],
+      capacityNote: '60–70 Pax',
+    );
+
+    await pumpDetail(tester, place);
+
+    expect(find.byKey(const Key('place-stat-2')), findsOneWidget);
+    // "Estimated spend" wraps to two lines, but its value must start on the
+    // same line as the setting and capacity values.
+    final priceTop = tester.getTopLeft(find.text('₱30–₱150')).dy;
+    final settingTop = tester.getTopLeft(find.text('Indoor')).dy;
+    final capacityTop = tester.getTopLeft(find.text('60–70 Pax')).dy;
+    expect(priceTop, closeTo(settingTop, 1));
+    expect(priceTop, closeTo(capacityTop, 1));
+    expect(find.text('Estimated\nspend'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('details keeps address above free-text hours', (tester) async {
+    const place = Place(
+      id: 'address-order-place',
+      name: 'Address Order Place',
+      category: 'coffee',
+      area: 'Malinta',
+      address: '135 Maysan Rd. Building 2, Malinta, Valenzuela City',
+      descriptionEn: 'A place whose hours are free text.',
+      descriptionTl: 'Lugar na may oras na teksto lamang.',
+      hours: 'Mon–Sat · 8:00 AM–10:00 PM',
+      amenities: ['wifi'],
+      setting: 'indoor',
+      activities: ['study'],
+    );
+
+    await pumpDetail(tester, place);
+
+    // The details card is below the fold; bring it into the lazy ListView
+    // before measuring either row.
+    final detailScrollable = find.descendant(
+      of: find.byKey(const Key('place-detail-list')),
+      matching: find.byType(Scrollable),
+    );
+    await tester.drag(detailScrollable, const Offset(0, -600));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.byKey(const Key('place-detail-address'))).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const Key('place-detail-hours'))).dy,
+      ),
+    );
+    expect(find.text('See full week'), findsNothing);
+  });
+
+  testWidgets('detail flow omits capacity when the note is blank', (
+    tester,
+  ) async {
+    const place = Place(
+      id: 'blank-capacity-place',
+      name: 'Blank Capacity Place',
+      category: 'coffee',
+      area: 'Malinta',
+      descriptionEn: 'A place without a capacity note.',
+      descriptionTl: 'Lugar na walang tala ng kapasidad.',
+      priceMin: 50,
+      priceMax: 120,
+      amenities: ['wifi'],
+      setting: 'indoor',
+      activities: ['study'],
+      capacityNote: '   ',
+    );
+
+    await pumpDetail(tester, place);
+
+    expect(find.byKey(const Key('place-stat-0')), findsOneWidget);
+    expect(find.byKey(const Key('place-stat-1')), findsOneWidget);
+    expect(find.byKey(const Key('place-stat-2')), findsNothing);
+    expect(find.text('Capacity'), findsNothing);
+    expect(find.byKey(const Key('place-open-detail')), findsNothing);
   });
 
   test('demo status text clears AA contrast on its container', () {

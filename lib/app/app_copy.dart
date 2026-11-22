@@ -305,10 +305,14 @@ class AppCopy {
     'friday': ['Friday', 'Biyernes'],
     'saturday': ['Saturday', 'Sabado'],
     'sunday': ['Sunday', 'Linggo'],
+    'today': ['Today', 'Ngayon'],
     'price': ['Estimated\nspend', 'Tinatayang gastos'],
     'price_not_listed': ['Price not listed', 'Hindi nakalista ang presyo'],
     'amenities': ['Amenities', 'Mga amenity'],
     'setting': ['Setting', 'Lugar'],
+    'capacity_label': ['Capacity', 'Kapasidad'],
+    'details': ['Details', 'Mga detalye'],
+    'about': ['About', 'Tungkol'],
     'address': ['Address', 'Adres'],
     'address_copied': ['Address copied', 'Nakopya ang address'],
     'good_for': ['Good for', 'Angkop para sa'],
@@ -331,6 +335,10 @@ class AppCopy {
     'directions_could_not_open': [
       'Could not open Google Maps. Check that a maps app or browser is available, then try again.',
       'Hindi mabuksan ang Google Maps. Tiyaking may maps app o browser, pagkatapos ay subukan muli.',
+    ],
+    'external_link_failed': [
+      'Could not open the link.',
+      'Hindi mabuksan ang link.',
     ],
     'map_online_note': ['Map needs internet', 'Kailangan ng internet ang mapa'],
     'map_unverified_places': [

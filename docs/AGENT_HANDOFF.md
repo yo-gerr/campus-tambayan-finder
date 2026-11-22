@@ -4,6 +4,62 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-22 — Temporarily hid the About section in place details
+
+- Commented out the About heading and description in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart), plus their `description` local (otherwise an unused-variable warning), with TODOs marking how to restore them. The ordering comment marks item 6 as temporarily hidden, and a stale comment about the Hours row sharing the status wording was corrected.
+- `lib/app/app_copy.dart` is unchanged: the `about` key remains defined but unused, and `app_copy_test.dart` only flags keys that are used but missing. No test changes — no test asserted the About text, and asserting its absence would lock in temporary behavior.
+- This is intentionally commented-out code, which the repository's PR guidance asks reviewers to catch. Decide before release whether to restore it or delete the block outright.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
+
+### 2026-11-22 — Put the address above the expandable hours in Details
+
+- Reordered [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) so Details reads Address → Hours. Previously the hours row came first, so expanding "See full week" grew it by up to seven day rows and pushed the address below the fold. Now the expansion happens below the address and displaces nothing else in the card. Added keys `place-detail-address` / `place-detail-hours` to both row variants (structured and free-text hours).
+- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) asserts the address precedes hours for both the expandable and free-text cases, and that the address row's position is unchanged after expanding the week. Two initial failures were test setup, not app bugs: the fixture had no address, and the lazy `ListView` had not built the Details rows yet; both were corrected.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
+
+### 2026-11-22 — Aligned stat values and de-duplicated place status
+
+- Stat cells now read icon → value → label in both normal and large-text layouts, reversing the earlier label-first choice. The two-line "Estimated spend" label wraps underneath without pushing `₱30–₱150` below `Indoor` and `100 Pax`; the `Semantics` label is unchanged.
+- The Hours row is now a pure disclosure ("Hours" + "See full week"/"Hide" + chevron). Removed its duplicated next-open line, its `Today:` line, and the unused `status` parameter. The status pill and the top summary remain the single statements of open/closed and next-open time; the expanded week with today highlighted is unchanged.
+- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) now asserts the three value tops align at 320px with `₱30–₱150`, that the next-open text and `Today:` appear only once (at the top), and that expansion still switches to "Hide".
+- Validation: `flutter analyze` clean (**0 issues**), all 114 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
+
+### 2026-11-22 — Moved capacity into the at-a-glance stat bar
+
+- Supersedes the "Streamlined the place-detail flow" entry below on one point: capacity now sits with estimated spend and setting as a third stat cell instead of a full-width row under Details. Owner chose this after reviewing the client data — all five bundled notes are 5–9 characters (`20 Pax` through `60–70 Pax`). A blank note simply omits the third cell; long free text will wrap in the cell (accepted tradeoff, no fallback card).
+- Added index-based keys to stat cells for assertions. [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) now checks the three/two-cell cases and a 320px render with the longest real note.
+- Validation: `flutter analyze` clean (**0 issues**), all 114 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording recorded in the entry below. Supabase SQL update and client photo upload still outstanding.
+
+### 2026-11-22 — Added missing translation keys behind lowercase UI labels
+
+- The detail sheet's `About` heading rendered as lowercase `about` because `AppCopy.get()` returns the key verbatim when a translation is missing. Added `about`, `today` (hours row), and `external_link_failed` (credits link error) to [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) in English and Tagalog; the Tagalog wording is a proposal, not owner-approved copy.
+- Added [`app_copy_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/app_copy_test.dart), which scans literal `copy.get('…')` uses under `lib/` and fails when any key resolves to itself in either language.
+- Validation: `flutter analyze` clean (**0 issues**), all 113 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner should confirm the proposed Tagalog wording. Supabase SQL update and client photo upload still outstanding.
+
+### 2026-11-22 — Streamlined the place-detail flow
+
+- Supersedes the earlier 2026-11-22 entry below. [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) now shows capacity in one place only: a full-width row in the grouped Details card (the arbitrary short/long split and `_shortCapacityLength` are gone). Added a "Closes 8:00 PM" / "Opens Monday 8:00 AM" summary under the place name, sharing one status helper with the expandable hours row. Restored the visible "See full week" / "Hide" cue, slimmed the no-photo placeholder from 112px to 72px (real photos stay 210px), and made stat cells read label → value at every text scale.
+- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) was failing at the "See full week" step because that visible label had been removed; updated it for the taller scroll reach and the 72px placeholder, and added coverage for the time summary plus long and blank capacity notes.
+- Validation: `flutter analyze` clean (**0 issues**), all 112 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner still needs to run the Supabase SQL update and upload client photos. Client data import decisions remain open.
+
+### 2026-11-22 — Grouped detail-sheet facts under a Details heading
+
+- Reworked [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart): price and setting remain side-by-side tiles in `_facts()`, while capacity now renders as a trimmed, conditional full-width `_InfoCard` under a new `Details` section heading, followed by hours and address. Added a doc comment explaining why capacity is separate; the "Roomy" amenity pill is unchanged. The `details` and `capacity_label` keys in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) already existed in the working tree, so no copy edit was needed.
+- Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner still needs to run the Supabase SQL update and upload client photos. Client data import decisions remain open.
+
+### 2026-11-11 — Refined fact tile label for seating capacity
+
+- Added `capacity_label` translation key in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) (`"Capacity"` / `"Kapasidad"`) and updated `_facts()` on [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart).
+- Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
 ### 2026-11-11 — Geocoded real client coordinates and enabled Google Maps directions
 
 - Updated [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) and [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) with exact real coordinates for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).

@@ -48,8 +48,7 @@ class _PlaceDetailSheet extends StatelessWidget {
   final DirectionsUrlLauncher launchDirections;
   final DateTime? now;
 
-  // ASSUMPTION: adjust this one line if your Place model names its photo
-  // list differently. It only decides how tall the photo area is.
+  // It only decides how tall the photo area is.
   bool get _hasPhotos => place.coverPhoto != null;
 
   // Study essentials lead. Anything not listed keeps its original order after
@@ -112,9 +111,9 @@ class _PlaceDetailSheet extends StatelessWidget {
   }
 
   Future<void> _showDirectionsUnavailable(
-      BuildContext context,
-      String message,
-      ) {
+    BuildContext context,
+    String message,
+  ) {
     return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -138,81 +137,49 @@ class _PlaceDetailSheet extends StatelessWidget {
     );
   }
 
-  Widget _facts(BuildContext context) {
-    final tiles = [
-      _FactTile(
-        icon: Icons.payments_outlined,
-        label: copy.get('price'),
-        value: copy.priceRange(place.priceMin, place.priceMax),
-      ),
-      _FactTile(
-        icon: place.setting == 'outdoor'
-            ? Icons.park_outlined
-            : Icons.storefront_outlined,
-        label: copy.get('setting'),
-        value: copy.get(place.setting),
-      ),
-      if (place.capacityNote != null)
-        _FactTile(
-          icon: Icons.groups_outlined,
-          label: copy.get('capacity'),
-          value: place.capacityNote!,
-        ),
-    ];
-    // Stack the tiles when the user runs a large system font.
-    final large = AppLayout.of(context).usesLargeText;
-    if (large) {
-      return Column(
-        children: [
-          for (var i = 0; i < tiles.length; i++) ...[
-            if (i > 0) const SizedBox(height: 10),
-            tiles[i],
-          ],
-        ],
-      );
-    }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < tiles.length; i++) ...[
-            if (i > 0) const SizedBox(width: 10),
-            Expanded(child: tiles[i]),
-          ],
-        ],
-      ),
-    );
-  }
-
   // Order, top to bottom (the Directions bar stays pinned below the list),
   // following how a student scans a place:
   //   1. Open/Closed status and close button
-  //   2. Photo: the vibe check comes first for a hangout spot
-  //   3. Name, category · area
-  //   4. What it offers: Good for, then Amenities (wifi, outlets, aircon)
-  //   5. Price and setting
-  //   6. Hours (collapsed answer first, full week on tap)
-  //   7. Address
-  //   8. About
+  //   2. Name, category · area, and when it closes/opens next
+  //   3. Photo: the vibe check
+  //   4. Stat bar: price, setting and capacity at a glance
+  //   5. Good for, then Amenities
+  //   6. About — temporarily hidden (house rules such as time limits live here)
+  //   7. Details: address, then the expandable hours, in one grouped card
   @override
   Widget build(BuildContext context) {
     final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final description = copy.isTagalog
-        ? place.descriptionTl
-        : place.descriptionEn;
+    // TODO: restore this local with the About section below.
+    // final description = copy.isTagalog
+    //     ? place.descriptionTl
+    //     : place.descriptionEn;
     final address = place.address;
+    final capacity = place.capacityNote?.trim();
+    final capacityText = (capacity == null || capacity.isEmpty)
+        ? null
+        : capacity;
     final openingHours = place.openingHours;
     final clock = now ?? DateTime.now();
     final status = openingHours?.isOpenAt(clock);
+    // Next-open/close summary at the top; the Hours row below only discloses
+    // the full week.
+    final openDetail = openingHours == null
+        ? null
+        : _statusDetail(
+            hours: openingHours,
+            status: status,
+            now: clock,
+            copy: copy,
+          );
     final activities = _byPriority(place.activities, _activityOrder);
     final amenities = _byPriority(place.amenities, _amenityOrder);
 
     final photo = PlacePhotoGallery(
       place: place,
       width: double.infinity,
-      // A missing photo should not take over the screen.
-      height: _hasPhotos ? 210 : 112,
+      // A missing photo should not push the decision facts below the fold.
+      height: _hasPhotos ? 210 : 72,
       borderRadius: 22,
       loadingLabel: copy.get('loading_photo'),
       placeholder: PlacePhotoPlaceholder(
@@ -228,6 +195,27 @@ class _PlaceDetailSheet extends StatelessWidget {
           : photo.captionEn ?? photo.captionTl,
     );
 
+    final stats = [
+      _Stat(
+        icon: Icons.payments_outlined,
+        label: copy.get('price'),
+        value: copy.priceRange(place.priceMin, place.priceMax),
+      ),
+      _Stat(
+        icon: place.setting == 'outdoor'
+            ? Icons.park_outlined
+            : Icons.storefront_outlined,
+        label: copy.get('setting'),
+        value: copy.get(place.setting),
+      ),
+      if (capacityText != null)
+        _Stat(
+          icon: Icons.groups_outlined,
+          label: copy.get('capacity_label'),
+          value: capacityText,
+        ),
+    ];
+
     return SizedBox(
       height: layout.sheetHeight(0.85),
       child: Column(
@@ -240,8 +228,6 @@ class _PlaceDetailSheet extends StatelessWidget {
                 // 1. Is it open? Always visible, next to the close button.
                 const Center(child: SheetHandle()),
                 const SizedBox(height: 8),
-                // Badges keep their natural size; the close button stays
-                // at the right edge.
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -281,14 +267,40 @@ class _PlaceDetailSheet extends StatelessWidget {
                     color: AppColors.mutedInk,
                   ),
                 ),
+                if (openDetail != null) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.schedule_outlined,
+                        size: 14,
+                        color: AppColors.mutedInk,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          openDetail,
+                          key: const Key('place-open-detail'),
+                          style: textTheme.bodySmall?.copyWith(
+                            color: AppColors.mutedInk,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 14),
 
-                // 3. What does it feel like? The photo follows the name.
+                // 3. What does it feel like?
                 photo,
+                const SizedBox(height: 12),
 
-                // 4. Can I study or hang out here? What the place offers.
+                // 4. Price and setting at a glance.
+                _StatBar(stats: stats, stacked: layout.usesLargeText),
+
+                // 5. What the place offers.
                 if (activities.isNotEmpty) ...[
-                  _SectionTitle(copy.get('good_for'), top: 16),
+                  _SectionTitle(copy.get('good_for'), top: 22),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -303,65 +315,69 @@ class _PlaceDetailSheet extends StatelessWidget {
                 ],
                 _SectionTitle(
                   copy.get('amenities'),
-                  top: activities.isEmpty ? 16 : 20,
+                  top: activities.isEmpty ? 22 : 20,
                 ),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: amenities.isEmpty
                       ? [
-                    _Pill(
-                      icon: Icons.info_outline,
-                      label: copy.get('not_listed'),
-                    ),
-                  ]
+                          _Pill(
+                            icon: Icons.info_outline,
+                            label: copy.get('not_listed'),
+                          ),
+                        ]
                       : [
-                    for (final amenity in amenities)
-                      _Pill(
-                        icon: _amenityIcon(amenity),
-                        label: copy.get(amenity),
-                      ),
-                  ],
+                          for (final amenity in amenities)
+                            _Pill(
+                              icon: _amenityIcon(amenity),
+                              label: copy.get(amenity),
+                            ),
+                        ],
                 ),
 
-                // 5-7. Practical facts: price, hours, address.
-                const SizedBox(height: 14),
-                _facts(context),
-                const SizedBox(height: 10),
-                if (openingHours != null)
-                  _HoursCard(
-                    hours: openingHours,
-                    copy: copy,
-                    now: clock,
-                    status: status,
-                    note: place.hours,
-                  )
-                else
-                  _InfoCard(
-                    icon: Icons.schedule_outlined,
-                    label: copy.get('hours'),
-                    value: place.hours ?? copy.get('hours_not_listed'),
-                  ),
-                if (address != null) ...[
-                  const SizedBox(height: 10),
-                  _InfoCard(
-                    icon: Icons.location_on_outlined,
-                    label: copy.get('address'),
-                    value: address,
-                    trailing: const Icon(
-                      Icons.copy_outlined,
-                      size: 18,
-                      color: AppColors.mutedInk,
-                    ),
-                    onTap: () => _copyAddress(context, address),
-                  ),
-                ],
+                // 6. About — temporarily hidden. Restore this block and the
+                //    `description` local in build() when the copy is ready.
+                // if (description.trim().isNotEmpty) ...[
+                //   _SectionTitle(copy.get('about'), top: 20),
+                //   Text(description, style: textTheme.bodyMedium),
+                // ],
 
-                // 8. Extra context.
-                const SizedBox(height: 14),
-                _NoteBanner(
-                  icon: Icons.info_outline,
-                  text: description,
+                // 7. Address and hours share one grouped card. The address
+                // stays first so expanding the full week below it cannot push
+                // it out of view.
+                _SectionTitle(copy.get('details'), top: 24),
+                _DetailsCard(
+                  children: [
+                    if (address != null)
+                      _InfoRow(
+                        key: const Key('place-detail-address'),
+                        icon: Icons.location_on_outlined,
+                        label: copy.get('address'),
+                        value: address,
+                        trailing: const Icon(
+                          Icons.copy_outlined,
+                          size: 18,
+                          color: AppColors.mutedInk,
+                        ),
+                        onTap: () => _copyAddress(context, address),
+                      ),
+                    if (openingHours != null)
+                      _HoursRow(
+                        key: const Key('place-detail-hours'),
+                        hours: openingHours,
+                        copy: copy,
+                        now: clock,
+                        note: place.hours,
+                      )
+                    else
+                      _InfoRow(
+                        key: const Key('place-detail-hours'),
+                        icon: Icons.schedule_outlined,
+                        label: copy.get('hours'),
+                        value: place.hours ?? copy.get('hours_not_listed'),
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -414,17 +430,17 @@ class _DirectionsBar extends StatelessWidget {
               height: 52,
               child: verified
                   ? FilledButton.icon(
-                key: const Key('place-directions'),
-                onPressed: onPressed,
-                icon: icon,
-                label: label,
-              )
+                      key: const Key('place-directions'),
+                      onPressed: onPressed,
+                      icon: icon,
+                      label: label,
+                    )
                   : FilledButton.tonalIcon(
-                key: const Key('place-directions'),
-                onPressed: onPressed,
-                icon: icon,
-                label: label,
-              ),
+                      key: const Key('place-directions'),
+                      onPressed: onPressed,
+                      icon: icon,
+                      label: label,
+                    ),
             ),
             const SizedBox(height: 6),
             Text(
@@ -443,39 +459,283 @@ class _DirectionsBar extends StatelessWidget {
   }
 }
 
-/// Collapsed: a one-line answer ("Closes 8:00 PM" / "Opens Monday 8:00 AM").
-/// Expanded: the full week with today highlighted.
+/// One quick fact: icon, small label, bold value. Labels always precede values
+/// so the reading order is the same at every text scale.
+class _Stat {
+  const _Stat({required this.icon, required this.label, required this.value});
+
+  final IconData icon;
+  final String label;
+  final String value;
+}
+
+/// Price, setting and capacity in a single card with thin dividers, instead of
+/// separate blocks.
+class _StatBar extends StatelessWidget {
+  const _StatBar({required this.stats, required this.stacked});
+
+  final List<_Stat> stats;
+  final bool stacked;
+
+  @override
+  Widget build(BuildContext context) {
+    final divider = Divider(
+      height: 1,
+      thickness: 1,
+      color: AppColors.outline.withAlpha(120),
+    );
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < stats.length; i++) ...[
+                  if (i > 0) divider,
+                  _StatCell(
+                    key: ValueKey('place-stat-$i'),
+                    stat: stats[i],
+                    inline: true,
+                  ),
+                ],
+              ],
+            )
+          : IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < stats.length; i++) ...[
+                    if (i > 0)
+                      VerticalDivider(
+                        width: 1,
+                        thickness: 1,
+                        color: AppColors.outline.withAlpha(120),
+                      ),
+                    Expanded(
+                      child: _StatCell(
+                        key: ValueKey('place-stat-$i'),
+                        stat: stats[i],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+    );
+  }
+}
+
+/// One stat cell. The value leads so it lines up across cells; a wrapping
+/// label (such as the two-line "Estimated spend") sits underneath without
+/// pushing the value down.
+class _StatCell extends StatelessWidget {
+  const _StatCell({super.key, required this.stat, this.inline = false});
+
+  final _Stat stat;
+
+  /// Large-text layout: icon and text side by side in a full-width row.
+  final bool inline;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final value = Text(
+      stat.value,
+      style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+    );
+    final label = Text(
+      stat.label,
+      style: textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
+    );
+    return Semantics(
+      container: true,
+      label: '${stat.label}: ${stat.value}',
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: inline
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(stat.icon, size: 20, color: AppColors.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [value, const SizedBox(height: 2), label],
+                    ),
+                  ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(stat.icon, size: 20, color: AppColors.primary),
+                  const SizedBox(height: 8),
+                  value,
+                  const SizedBox(height: 2),
+                  label,
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// Rows separated by thin dividers inside one card.
+class _DetailsCard extends StatelessWidget {
+  const _DetailsCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0)
+              Divider(
+                height: 1,
+                thickness: 1,
+                indent: 48,
+                color: AppColors.outline.withAlpha(120),
+              ),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Label and value row, optionally tappable. Lives inside [_DetailsCard].
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.trailing,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 20, color: AppColors.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AppColors.mutedInk,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(value, style: textTheme.bodyMedium),
+                ],
+              ),
+            ),
+            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Closes 8:00 PM" while open, "Opens 8:00 AM" / "Opens Monday 8:00 AM"
+/// while closed. Null when the schedule cannot answer. Shared by the header
+/// summary and the hours row so both always say the same thing.
+String? _statusDetail({
+  required OpeningHours hours,
+  required bool? status,
+  required DateTime now,
+  required AppCopy copy,
+}) {
+  if (status == null) return null;
+  final manila = manilaTimeOf(now);
+  final minute = manila.hour * 60 + manila.minute;
+  final weekday = manila.weekday;
+
+  if (status) {
+    final today = hours.hoursFor(weekday);
+    final DayHours? running =
+        (today != null &&
+            today.containsMinute(minute) &&
+            minute >= today.openMinutes)
+        ? today
+        : hours.hoursFor(_previousWeekday(weekday));
+    if (running == null) return null;
+    return '${copy.get('closes')} ${copy.timeOfDay(running.closeMinutes)}';
+  }
+
+  for (var offset = 0; offset <= 7; offset++) {
+    final day = (weekday - 1 + offset) % 7 + 1;
+    final window = hours.hoursFor(day);
+    if (window == null) continue;
+    if (offset == 0 && window.openMinutes <= minute) continue;
+    final time = copy.timeOfDay(window.openMinutes);
+    final label = offset == 0 ? time : '${copy.weekday(day)} $time';
+    return '${copy.get('opens')} $label';
+  }
+  return null;
+}
+
+int _previousWeekday(int weekday) =>
+    weekday == DateTime.monday ? DateTime.sunday : weekday - 1;
+
+/// Collapsed: a "See full week" disclosure only — the current status and
+/// next-open time already appear once at the top of the sheet. Expanded: the
+/// full week with today highlighted.
 ///
 /// Only days with data are listed: an unknown day is omitted rather than shown
 /// as "Closed", so a half-filled schedule never reads as a closed shop.
-class _HoursCard extends StatefulWidget {
-  const _HoursCard({
+class _HoursRow extends StatefulWidget {
+  const _HoursRow({
+    super.key,
     required this.hours,
     required this.copy,
     required this.now,
-    required this.status,
     this.note,
   });
 
   final OpeningHours hours;
   final AppCopy copy;
   final DateTime now;
-  final bool? status;
 
   /// Free-text summary or exception note kept from the original field.
   final String? note;
 
   @override
-  State<_HoursCard> createState() => _HoursCardState();
+  State<_HoursRow> createState() => _HoursRowState();
 }
 
-class _HoursCardState extends State<_HoursCard> {
+class _HoursRowState extends State<_HoursRow> {
   bool _expanded = false;
 
   int get _today => manilaTimeOf(widget.now).weekday;
-
-  int _previous(int weekday) =>
-      weekday == DateTime.monday ? DateTime.sunday : weekday - 1;
 
   String _dayLabel(int weekday) {
     final day = widget.hours.hoursFor(weekday);
@@ -484,60 +744,22 @@ class _HoursCardState extends State<_HoursCard> {
         '${widget.copy.timeOfDay(day.closeMinutes)}';
   }
 
-  /// "Closes 8:00 PM" while open, "Opens 8:00 AM" / "Opens Monday 8:00 AM"
-  /// while closed. Null when the schedule cannot answer.
-  String? _statusDetail() {
-    final status = widget.status;
-    if (status == null) return null;
-    final manila = manilaTimeOf(widget.now);
-    final minute = manila.hour * 60 + manila.minute;
-    final weekday = manila.weekday;
-    final copy = widget.copy;
-
-    if (status) {
-      final today = widget.hours.hoursFor(weekday);
-      final DayHours? running =
-      (today != null &&
-          today.containsMinute(minute) &&
-          minute >= today.openMinutes)
-          ? today
-          : widget.hours.hoursFor(_previous(weekday));
-      if (running == null) return null;
-      return '${copy.get('closes')} ${copy.timeOfDay(running.closeMinutes)}';
-    }
-
-    for (var offset = 0; offset <= 7; offset++) {
-      final day = (weekday - 1 + offset) % 7 + 1;
-      final window = widget.hours.hoursFor(day);
-      if (window == null) continue;
-      if (offset == 0 && window.openMinutes <= minute) continue;
-      final time = copy.timeOfDay(window.openMinutes);
-      final label = offset == 0 ? time : '${copy.weekday(day)} $time';
-      return '${copy.get('opens')} $label';
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final copy = widget.copy;
-    final detail = _statusDetail();
-    final todayRange = widget.hours.isKnownOn(_today)
-        ? _dayLabel(_today)
-        : null;
     final days = [
       for (final weekday in OpeningHours.weekdayKeys.values)
         if (widget.hours.isKnownOn(weekday)) weekday,
     ];
 
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InkWell(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          button: true,
+          hint: copy.get(_expanded ? 'hide_full_week' : 'see_full_week'),
+          child: InkWell(
             onTap: () => setState(() => _expanded = !_expanded),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -560,24 +782,6 @@ class _HoursCardState extends State<_HoursCard> {
                             color: AppColors.mutedInk,
                           ),
                         ),
-                        if (detail != null) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            detail,
-                            style: textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
-                        if (todayRange != null) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            todayRange,
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: AppColors.mutedInk,
-                            ),
-                          ),
-                        ],
                         const SizedBox(height: 6),
                         Text(
                           copy.get(
@@ -591,6 +795,7 @@ class _HoursCardState extends State<_HoursCard> {
                       ],
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Icon(
                     _expanded ? Icons.expand_less : Icons.expand_more,
                     color: AppColors.mutedInk,
@@ -599,38 +804,38 @@ class _HoursCardState extends State<_HoursCard> {
               ),
             ),
           ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            alignment: Alignment.topCenter,
-            child: _expanded
-                ? Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final weekday in days)
-                    _DayRow(
-                      day: copy.weekday(weekday),
-                      value: _dayLabel(weekday),
-                      highlighted: weekday == _today,
-                    ),
-                  if (widget.note != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        widget.note!,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: AppColors.mutedInk,
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.topCenter,
+          child: _expanded
+              ? Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final weekday in days)
+                        _DayRow(
+                          day: copy.weekday(weekday),
+                          value: _dayLabel(weekday),
+                          highlighted: weekday == _today,
                         ),
-                      ),
-                    ),
-                ],
-              ),
-            )
-                : const SizedBox(width: double.infinity),
-          ),
-        ],
-      ),
+                      if (widget.note != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            widget.note!,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AppColors.mutedInk,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
     );
   }
 }
@@ -675,138 +880,6 @@ class _DayRow extends StatelessWidget {
             style: style?.copyWith(
               fontWeight: highlighted ? FontWeight.w800 : FontWeight.w600,
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FactTile extends StatelessWidget {
-  const _FactTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, size: 18, color: AppColors.primary),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: AppColors.mutedInk,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              value,
-              style: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Full-width label and value card, optionally tappable.
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.trailing,
-    this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final Widget? trailing;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, size: 20, color: AppColors.primary),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: AppColors.mutedInk,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(value, style: textTheme.bodyMedium),
-                  ],
-                ),
-              ),
-              if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NoteBanner extends StatelessWidget {
-  const _NoteBanner({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: const BoxDecoration(
-        color: AppColors.bubble,
-        borderRadius: BorderRadius.all(Radius.circular(20)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: AppColors.inkStrong),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
           ),
         ],
       ),
