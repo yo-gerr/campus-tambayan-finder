@@ -4,6 +4,13 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-11 — Geocoded real client coordinates and enabled Google Maps directions
+
+- Updated [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) and [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) with exact real coordinates for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
+- Enabled `locationVerified = true` so the **Directions** button opens Google Maps turn-by-turn navigation directly to each place's location pin (`https://www.google.com/maps/dir/?api=1&destination=LAT,LNG`).
+- Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
 ### 2026-11-11 — Updated client initial seed and added seating capacity display
 
 - Added `capacityNote` string field to [`Place`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place.dart) model and displayed seating capacity (e.g. `20 Pax`, `100 Pax`) under facts on [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart).
