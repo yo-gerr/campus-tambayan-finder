@@ -4,6 +4,13 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-22 — Enhanced visual onboarding and in-app instructions to align with real app features
+
+- Redesigned illustration previews in [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).
+- Updated bilingual translation strings in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) to accurately detail all active app capabilities (Campus Distance Sorting, Pull-to-Refresh sync, Asia/Manila live schedules, Google Maps directions, active Mood Check-in flow, and top-right sidebar menu controls).
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
 ### 2026-11-22 — Restored the About section in place details
 
 - Uncommented the About heading and description block in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) and its `description` local, and reverted the ordering comment. This resolves the temporary hide recorded below; no commented-out code remains for that section. No copy-key changes were needed — `about` was already defined in both languages.

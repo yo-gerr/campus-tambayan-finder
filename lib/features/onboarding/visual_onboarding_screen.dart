@@ -203,49 +203,97 @@ class _MapIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        for (final offset in const [
-          Offset(32, 58),
-          Offset(104, 190),
-          Offset(254, 150),
-        ])
-          Positioned(
-            left: offset.dx,
-            top: offset.dy,
-            child: const Icon(
-              Icons.location_on_rounded,
-              size: 34,
-              color: AppColors.brand,
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.bubble,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Text(
+                      'PLV Annex',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: const Text(
+                      'CPAG',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.inkStrong,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        const Positioned(
-          left: 80,
-          top: 112,
-          child: _CampusPin(label: 'PLV Annex'),
-        ),
-        const Positioned(left: 205, top: 174, child: _CampusPin(label: 'CPAG')),
-      ],
-    );
-  }
-}
-
-class _CampusPin extends StatelessWidget {
-  const _CampusPin({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const Icon(
-          Icons.location_on_rounded,
-          size: 42,
-          color: AppColors.inkStrong,
-        ),
-        Text(label, style: Theme.of(context).textTheme.labelLarge),
-      ],
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppColors.bubble,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.coffee_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Dons Coffeelicious',
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Maysan Road · 120 m from PLV Annex',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -256,28 +304,74 @@ class _FilterIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(22),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 12,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          for (final label in ['Free Wi-Fi', 'Outlets', 'Aircon', 'Open now'])
-            Chip(
-              label: Text(label),
-              backgroundColor: AppColors.bubble,
-              side: BorderSide.none,
-            ),
-          Card(
-            margin: const EdgeInsets.only(top: 18),
-            child: SizedBox(
-              width: double.infinity,
-              height: 108,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  'Sample Study Corner\n₱0–₱120 · Free Wi-Fi',
-                  style: Theme.of(context).textTheme.titleMedium,
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final label in ['Open now', '₱50–₱200', 'Free Wi-Fi', 'Outlets'])
+                Chip(
+                  label: Text(label, style: const TextStyle(fontSize: 11)),
+                  backgroundColor: AppColors.bubble,
+                  side: BorderSide.none,
+                  padding: EdgeInsets.zero,
+                  visualDensity: VisualDensity.compact,
                 ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.open,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: const Text(
+                          'Bukas ngayon',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.onOpen,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      const Text(
+                        '₱30–₱150',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.mutedInk,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Uyu Cha',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    'Coffee & Milk Tea · Maysan Road',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ),
             ),
           ),
@@ -293,7 +387,7 @@ class _DetailsIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -302,17 +396,59 @@ class _DetailsIllustration extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Sample Kape Stop',
-                style: Theme.of(context).textTheme.titleMedium,
+                'Ai-Cha',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-              const SizedBox(height: 6),
-              Text('Hours   9 AM–9 PM'),
-              const SizedBox(height: 4),
-              Text('Estimated spend   ₱80–₱250'),
+              const SizedBox(height: 2),
+              Text(
+                'C.J. Santos St., Malinta',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               const SizedBox(height: 10),
-              const SizedBox(
+              Row(
+                children: [
+                  for (final item in [('Spend', '₱45–₱120'), ('Setting', 'Indoor'), ('Capacity', '60–70 Pax')])
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: AppColors.bubble,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              item.$2,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              item.$1,
+                              style: const TextStyle(
+                                fontSize: 9,
+                                color: AppColors.mutedInk,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
                 width: double.infinity,
-                child: FilledButton(onPressed: null, child: Text('Directions')),
+                height: 36,
+                child: FilledButton.icon(
+                  onPressed: null,
+                  icon: const Icon(Icons.directions_outlined, size: 16),
+                  label: const Text('Directions (Google Maps)', style: TextStyle(fontSize: 11)),
+                ),
               ),
             ],
           ),
