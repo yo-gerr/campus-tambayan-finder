@@ -4,6 +4,15 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-26 — Implemented GCash-style interactive Help Spotlight Tour
+
+- Added [`SpotlightTourOverlay`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/spotlight_tour.dart) custom Flutter overlay, painting a dimmed backdrop with a highlighted target cutout and glowing gold border around real UI controls.
+- Added `HelpButton` (`Icons.help_outline_rounded`) beside the menu button in [`app_chrome.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/app_chrome.dart) and wired `_startHelpTour` in [`places_explore_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/places_explore_screen.dart).
+- Walks through 5 interactive steps (Campus Distance Selector, Smart Filters, Place Cards & Refresh, Google Maps Directions, Anonymous Mood Check-in) with bilingual speech-bubble cards.
+- Added unit and widget tests in [`spotlight_tour_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/spotlight_tour_test.dart).
+- Validation: `flutter analyze` clean (**0 issues**), all 116 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
 ### 2026-11-22 — Enhanced visual onboarding and in-app instructions to align with real app features
 
 - Redesigned illustration previews in [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).

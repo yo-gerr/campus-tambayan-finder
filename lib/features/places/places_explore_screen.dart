@@ -8,6 +8,7 @@ import '../../app/app_layout.dart';
 import '../../app/app_theme.dart';
 import '../home/app_chrome.dart';
 import '../map/campus_map_anchors.dart';
+import '../onboarding/spotlight_tour.dart';
 import 'place.dart';
 import 'place_card.dart';
 import 'place_categories.dart';
@@ -53,10 +54,54 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
     with WidgetsBindingObserver {
   String _query = '';
 
+  final GlobalKey _campusKey = GlobalKey();
+  final GlobalKey _filterKey = GlobalKey();
+  final GlobalKey _firstCardKey = GlobalKey();
+  final GlobalKey _menuKey = GlobalKey();
+
   /// One clock reading shared by every card and by the filter, so a list never
   /// shows two different "now" values in one frame.
   DateTime _now = DateTime.now();
   Timer? _clock;
+
+  void _startHelpTour() {
+    late OverlayEntry overlayEntry;
+
+    final steps = [
+      SpotlightStep(
+        targetKey: _campusKey,
+        titleKey: 'tour_campus_title',
+        bodyKey: 'tour_campus_body',
+      ),
+      SpotlightStep(
+        targetKey: _filterKey,
+        titleKey: 'tour_filter_title',
+        bodyKey: 'tour_filter_body',
+      ),
+      SpotlightStep(
+        targetKey: _firstCardKey,
+        titleKey: 'tour_card_title',
+        bodyKey: 'tour_card_body',
+      ),
+      SpotlightStep(
+        targetKey: _menuKey,
+        titleKey: 'tour_mood_title',
+        bodyKey: 'tour_mood_body',
+      ),
+    ];
+
+    overlayEntry = OverlayEntry(
+      builder: (context) => SpotlightTourOverlay(
+        steps: steps,
+        copy: widget.copy,
+        onComplete: () {
+          overlayEntry.remove();
+        },
+      ),
+    );
+
+    Overlay.of(context).insert(overlayEntry);
+  }
 
   @override
   void initState() {
@@ -131,6 +176,13 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
         title: copy.get('explore'),
         copy: copy,
         onMenu: widget.onMenu,
+        actions: [
+          HelpButton(
+            key: const Key('explore-help-button'),
+            copy: copy,
+            onPressed: _startHelpTour,
+          ),
+        ],
       ),
       child: RefreshIndicator(
         onRefresh: widget.onRefresh ?? () async {},
@@ -165,6 +217,7 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
                 tooltip: copy.get('filters'),
                 onPressed: widget.onFiltersPressed,
                 icon: Badge(
+                  key: _filterKey,
                   isLabelVisible: widget.filters.activeCount > 0,
                   label: Text('${widget.filters.activeCount}'),
                   child: const Icon(Icons.tune),
@@ -184,6 +237,7 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
                 ),
                 const SizedBox(height: AppSpacing.unit),
                 _CampusSelector(
+                  key: _campusKey,
                   campus: widget.campus,
                   copy: copy,
                   onChanged: widget.onCampusChanged,
@@ -201,6 +255,7 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
                   ),
                 ),
                 _CampusSelector(
+                  key: _campusKey,
                   campus: widget.campus,
                   copy: copy,
                   onChanged: widget.onCampusChanged,
@@ -234,14 +289,15 @@ class _PlacesExploreScreenState extends State<PlacesExploreScreen>
               },
             )
           else
-            ...results.map(
-              (place) => Padding(
+            ...results.indexed.map(
+              (entry) => Padding(
+                key: entry.$1 == 0 ? _firstCardKey : null,
                 padding: const EdgeInsets.only(bottom: 14),
                 child: PlaceCard(
-                  place: place,
+                  place: entry.$2,
                   copy: copy,
                   now: _now,
-                  onTap: () => widget.onPlaceSelected(place),
+                  onTap: () => widget.onPlaceSelected(entry.$2),
                 ),
               ),
             ),
@@ -257,6 +313,7 @@ class _CampusSelector extends StatelessWidget {
     required this.campus,
     required this.copy,
     required this.onChanged,
+    super.key,
   });
 
   final String campus;

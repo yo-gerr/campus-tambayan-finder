@@ -55,6 +55,54 @@ class MenuButton extends StatelessWidget {
   }
 }
 
+/// The 48 dp help button placed to the left of the menu button.
+class HelpButton extends StatelessWidget {
+  const HelpButton({required this.copy, required this.onPressed, super.key});
+
+  final AppCopy copy;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: copy.get('tour_help'),
+      child: Tooltip(
+        message: copy.get('tour_help'),
+        child: Container(
+          width: AppSpacing.minTarget,
+          height: AppSpacing.minTarget,
+          decoration: const BoxDecoration(
+            color: AppColors.raised,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.surfaceUnder,
+                offset: Offset(0, 3),
+                blurRadius: 0,
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onPressed,
+              child: const Icon(
+                Icons.help_outline_rounded,
+                size: 22,
+                color: AppColors.inkStrong,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Cream header used by every spoke screen: title, actions, and top-right Menu control.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
