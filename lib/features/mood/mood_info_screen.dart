@@ -6,6 +6,7 @@ import '../../app/app_theme.dart';
 import '../home/app_chrome.dart';
 import '../home/speech_bubble.dart';
 import '../places/place.dart';
+import '../places/place_photo.dart';
 import 'mood_check_in.dart';
 import 'mood_check_in_repository.dart';
 
@@ -348,6 +349,10 @@ class _CheckInStep extends StatelessWidget {
             ],
             onChanged: onPlaceChanged,
           ),
+          if (validSelectedPlace != null) ...[
+            const SizedBox(height: 12),
+            _PlacePreviewCard(place: validSelectedPlace, copy: copy),
+          ],
           const SizedBox(height: 20),
         ],
         Text(
@@ -584,6 +589,83 @@ class _ReviewRow extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(label, style: Theme.of(context).textTheme.labelLarge),
       subtitle: Text(value, style: Theme.of(context).textTheme.titleMedium),
+    );
+  }
+}
+
+class _PlacePreviewCard extends StatelessWidget {
+  const _PlacePreviewCard({required this.place, required this.copy});
+
+  final Place place;
+  final AppCopy copy;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('mood-place-preview-card'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.surfaceUnder,
+            offset: Offset(0, 4),
+            blurRadius: 0,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          PlacePhoto(
+            place: place,
+            width: 60,
+            height: 60,
+            borderRadius: 14,
+            loadingLabel: copy.get('loading_photo'),
+            placeholder: PlacePhotoPlaceholder(category: place.category),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  place.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.inkStrong,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${copy.category(place.category)} · ${place.area}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.mutedInk,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (place.address != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    place.address!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.mutedInk,
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

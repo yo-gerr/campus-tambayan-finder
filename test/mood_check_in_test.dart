@@ -103,6 +103,7 @@ void main() {
 
     // Mood selection step
     expect(find.text('Where were you?'), findsOneWidget);
+    expect(find.byKey(const Key('mood-place-preview-card')), findsOneWidget);
     await tester.tap(find.byKey(const Key('mood-happy')));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView), const Offset(0, -300));

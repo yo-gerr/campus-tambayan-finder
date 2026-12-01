@@ -4,6 +4,15 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-26 — Added Visual Place Confirmation Card to Mood Check-in flow
+
+- Created new branch `feature/mood-place-preview` from `master`.
+- Implemented `_PlacePreviewCard` in [`mood_info_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_info_screen.dart), positioned directly below the place selection dropdown on Step 2.
+- Renders shop cover photo thumbnail (`PlacePhoto`), shop name, category tag, neighborhood area, and street address with automatic category-icon fallback if no photo is available.
+- Updated automated widget tests in [`mood_check_in_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/mood_check_in_test.dart) asserting `Key('mood-place-preview-card')`.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
 ### 2026-11-22 — Enhanced visual onboarding and in-app instructions to align with real app features
 
 - Redesigned illustration previews in [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).
