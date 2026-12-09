@@ -11,6 +11,9 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+node_modules/
+ESTABLISHMENT PHOTOS/
+generated_photos_insert.sql
 
 # IntelliJ related
 *.iml

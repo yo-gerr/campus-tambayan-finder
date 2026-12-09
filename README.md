@@ -14,7 +14,8 @@ The team has agreed on the Android and Filipino/English direction and requested 
 - [Architecture](docs/ARCHITECTURE.md) — proposed framework-neutral, feature-first structure.
 - [Flutter MVP plan](docs/MVP_PLAN.md) — phased implementation sequence, dependencies, and acceptance criteria.
 - [Shared listings setup](docs/SUPABASE_SETUP.md) — Supabase table, read-only policy, realtime setup, and demo runbook.
-- [Product and implementation references](docs/REFERENCES.md) — curated research links and notes; not code to copy.
+- [System concepts and principles](docs/SYSTEM_CONCEPTS_AND_PRINCIPLES.md) — technical principles and CS/IT architecture guide.
+- [Client application guide](docs/CLIENT_APP_GUIDE.md) — non-technical feature walkthrough and screenshot guide.
 - [Agent handoff](docs/AGENT_HANDOFF.md) — latest work, checks, blockers, and suggested next steps.
 - [Agent instructions](AGENTS.md) — shared working agreement, documentation rules, and Git/commit conventions for coding agents.
 

@@ -4,6 +4,21 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-11-26 — Removed obsolete documentation and intake template files
+
+- Deleted obsolete documentation and unused template files (`docs/TECHNICAL_PRINCIPLES.md`, `docs/REFERENCES.md`, `docs/LISTING_DATA_TEMPLATE.md`, and `docs/templates/`).
+- Updated [`README.md`](file:///C:/Users/roger/Downloads/GitHub/commission/README.md) and [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) to reference [`SYSTEM_CONCEPTS_AND_PRINCIPLES.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SYSTEM_CONCEPTS_AND_PRINCIPLES.md) (Version 2) and [`CLIENT_APP_GUIDE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/CLIENT_APP_GUIDE.md).
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
+
+### 2026-11-26 — Processed client establishment photos and linked offline photo galleries
+
+- Processed 23 client HEIC photos from `ESTABLISHMENT PHOTOS/` and converted them to web/mobile-compatible high-quality JPEGs in `assets/photos/<place-id>/`.
+- Added asset paths to [`pubspec.yaml`](file:///C:/Users/roger/Downloads/GitHub/commission/pubspec.yaml) and linked `photoAsset` / `photos` gallery array in [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
+- Generated `generated_photos_insert.sql` with ready-to-run Supabase Storage URLs and `public.place_photos` database `INSERT` statements.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
+- Remaining: owner uploading converted JPEGs to Supabase Storage bucket `places-photos` and executing `generated_photos_insert.sql` in Supabase SQL Editor.
+
 ### 2026-11-22 — Enhanced visual onboarding and in-app instructions to align with real app features
 
 - Redesigned illustration previews in [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).

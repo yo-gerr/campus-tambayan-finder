@@ -27,8 +27,17 @@
     "longitude": 120.9668652,
     "locationVerified": true,
     "photoUrl": null,
-    "photoAsset": null,
-    "photos": []
+    "photoAsset": "assets/photos/sample-dons-coffeelicious/cover.jpg",
+    "photos": [
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/cover.jpg", "sortOrder": 0, "isCover": true },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_1.jpg", "sortOrder": 1, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_2.jpg", "sortOrder": 2, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_3.jpg", "sortOrder": 3, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_4.jpg", "sortOrder": 4, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_5.jpg", "sortOrder": 5, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_6.jpg", "sortOrder": 6, "isCover": false },
+      { "photoAsset": "assets/photos/sample-dons-coffeelicious/photo_7.jpg", "sortOrder": 7, "isCover": false }
+    ]
   },
   {
     "id": "sample-uyu-cha",
@@ -58,8 +67,15 @@
     "longitude": 120.968948,
     "locationVerified": true,
     "photoUrl": null,
-    "photoAsset": null,
-    "photos": []
+    "photoAsset": "assets/photos/sample-uyu-cha/cover.jpg",
+    "photos": [
+      { "photoAsset": "assets/photos/sample-uyu-cha/cover.jpg", "sortOrder": 0, "isCover": true },
+      { "photoAsset": "assets/photos/sample-uyu-cha/photo_1.jpg", "sortOrder": 1, "isCover": false },
+      { "photoAsset": "assets/photos/sample-uyu-cha/photo_2.jpg", "sortOrder": 2, "isCover": false },
+      { "photoAsset": "assets/photos/sample-uyu-cha/photo_3.jpg", "sortOrder": 3, "isCover": false },
+      { "photoAsset": "assets/photos/sample-uyu-cha/photo_4.jpg", "sortOrder": 4, "isCover": false },
+      { "photoAsset": "assets/photos/sample-uyu-cha/photo_5.jpg", "sortOrder": 5, "isCover": false }
+    ]
   },
   {
     "id": "sample-ai-cha",
@@ -89,8 +105,12 @@
     "longitude": 120.970055,
     "locationVerified": true,
     "photoUrl": null,
-    "photoAsset": null,
-    "photos": []
+    "photoAsset": "assets/photos/sample-ai-cha/cover.jpg",
+    "photos": [
+      { "photoAsset": "assets/photos/sample-ai-cha/cover.jpg", "sortOrder": 0, "isCover": true },
+      { "photoAsset": "assets/photos/sample-ai-cha/photo_1.jpg", "sortOrder": 1, "isCover": false },
+      { "photoAsset": "assets/photos/sample-ai-cha/photo_2.jpg", "sortOrder": 2, "isCover": false }
+    ]
   },
   {
     "id": "sample-izza-snack",
@@ -120,8 +140,12 @@
     "longitude": 120.970096,
     "locationVerified": true,
     "photoUrl": null,
-    "photoAsset": null,
-    "photos": []
+    "photoAsset": "assets/photos/sample-izza-snack/cover.jpg",
+    "photos": [
+      { "photoAsset": "assets/photos/sample-izza-snack/cover.jpg", "sortOrder": 0, "isCover": true },
+      { "photoAsset": "assets/photos/sample-izza-snack/photo_1.jpg", "sortOrder": 1, "isCover": false },
+      { "photoAsset": "assets/photos/sample-izza-snack/photo_2.jpg", "sortOrder": 2, "isCover": false }
+    ]
   },
   {
     "id": "sample-nganibaya-eatery",
@@ -151,7 +175,11 @@
     "longitude": 120.9701402,
     "locationVerified": true,
     "photoUrl": null,
-    "photoAsset": null,
-    "photos": []
+    "photoAsset": "assets/photos/sample-nganibaya-eatery/cover.jpg",
+    "photos": [
+      { "photoAsset": "assets/photos/sample-nganibaya-eatery/cover.jpg", "sortOrder": 0, "isCover": true },
+      { "photoAsset": "assets/photos/sample-nganibaya-eatery/photo_1.jpg", "sortOrder": 1, "isCover": false },
+      { "photoAsset": "assets/photos/sample-nganibaya-eatery/photo_2.jpg", "sortOrder": 2, "isCover": false }
+    ]
   }
 ]

@@ -72,6 +72,11 @@ flutter:
     - assets/brand/student_male.png
     - assets/fonts/OFL-fredoka.txt
     - assets/fonts/OFL-nunito.txt
+    - assets/photos/sample-dons-coffeelicious/
+    - assets/photos/sample-uyu-cha/
+    - assets/photos/sample-ai-cha/
+    - assets/photos/sample-izza-snack/
+    - assets/photos/sample-nganibaya-eatery/
 
     # An image asset can refer to one or more resolution-specific "variants", see
     # https://flutter.dev/to/resolution-aware-images

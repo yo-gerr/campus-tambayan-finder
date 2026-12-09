@@ -409,7 +409,10 @@ create policy "Public insert of mood check-ins"
   on public.mood_check_ins
   for insert
   to anon, authenticated
-  with check (true);
+  with check (
+    place_id is not null and
+    mood in ('happy', 'relaxed', 'stressed', 'sad')
+  );
 
 drop policy if exists "Public select of mood check-ins" on public.mood_check_ins;
 create policy "Public select of mood check-ins"
@@ -417,6 +420,21 @@ create policy "Public select of mood check-ins"
   for select
   to anon, authenticated
   using (true);
+
+--------------------------------------------------------------------------------
+-- 8. Security Hardening (Supabase Advisor Remediation)
+--------------------------------------------------------------------------------
+-- Revoke public execution of security-definer helper functions
+do $$
+begin
+  if exists (
+    select 1 from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'rls_auto_enable'
+  ) then
+    execute 'revoke execute on function public.rls_auto_enable() from anon, authenticated, public;';
+  end if;
+end $$;
 ```
 
 ## 8. Removed ETA backend
