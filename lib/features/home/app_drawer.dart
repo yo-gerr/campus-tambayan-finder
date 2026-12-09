@@ -8,9 +8,8 @@ import '../../app/app_theme.dart';
 /// The app's single navigation drawer.
 ///
 /// It replaces the old More page: links, language, and the version note all
-/// live here. Vision, Privacy, and Terms remain placeholders until the client
-/// supplies approved copy, so the drawer never presents invented legal or
-/// mission text. Credits is factual third-party attribution.
+/// live here. Vision, Privacy, and Terms are static information pages.
+/// Credits is factual third-party attribution.
 class AppDrawer extends StatelessWidget {
   const AppDrawer({
     required this.copy,

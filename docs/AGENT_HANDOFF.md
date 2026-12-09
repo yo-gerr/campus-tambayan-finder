@@ -4,6 +4,15 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-12-09 — Removed draft and "pending review" labels from the info pages
+
+- Renamed [`info_placeholder_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/info_content_screen.dart) to `InfoContentScreen` and removed the "Pending review" chip from the shared layout at the owner's request. The Vision & Mission, Privacy, and Terms screens now present the copy directly.
+- Removed the "Demo … (Draft for Class Presentation)" prefixes and the closing "pending client sign-off / formal legal review" notes from the English and Tagalog strings in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart); renamed the keys to `vision_content`, `privacy_content`, and `terms_content`, and deleted `pending_review`.
+- Updated [`tambayan_app.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/tambayan_app.dart), [`app_drawer.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/app_drawer.dart), and [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) (assertions now check real page content instead of the draft banner).
+- Docs: [`README.md`](file:///C:/Users/roger/Downloads/GitHub/commission/README.md), [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), and [`MVP_PLAN.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md) now describe these as static information pages. Also corrected stale statements that called mood check-in a non-storing preview; the brief already records it as implemented with Supabase and 90-day retention.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean. [`home_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/home_screen.dart) still has untracked-by-me uncommitted desktop-layout work and was not touched.
+- Remaining: final client sign-off of the vision/mission text and qualified legal review of the Privacy and Terms text are still open; the app no longer advertises that status. Other demo wording was intentionally left alone and still needs an owner decision: the Credits intro/sample-listings notes, the launch guide's "prototype works with sample data only" line, and unused copy keys `mood_demo_notice`, `mood_preview_submit`, and `open_now_unknown`.
+
 ### 2026-11-26 — Removed obsolete documentation and intake template files
 
 - Deleted obsolete documentation and unused template files (`docs/TECHNICAL_PRINCIPLES.md`, `docs/REFERENCES.md`, `docs/LISTING_DATA_TEMPLATE.md`, and `docs/templates/`).

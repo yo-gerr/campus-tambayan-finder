@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../features/home/app_drawer.dart';
 import '../features/home/home_screen.dart';
 import '../features/info/credits_screen.dart';
-import '../features/info/info_placeholder_screen.dart';
+import '../features/info/info_content_screen.dart';
 import '../features/map/places_map_screen.dart';
 import '../features/mood/mood_check_in_repository.dart';
 import '../features/mood/mood_info_screen.dart';
@@ -25,8 +25,8 @@ import 'app_theme.dart';
 ///
 /// The app no longer has a bottom bar: home is the hub and each spoke is a
 /// section of this one shell, so the Back control and the visible Home control
-/// both return to the same place. Vision, Privacy, and Terms are placeholders
-/// until the client supplies approved copy; Credits is factual attribution.
+/// both return to the same place. Vision, Privacy, and Terms are static
+/// information pages; Credits is factual attribution.
 class TambayanApp extends StatelessWidget {
   const TambayanApp({
     this.showIntroOnStart,
@@ -258,23 +258,23 @@ class _TambayanHomeState extends State<_TambayanHome> {
                   places: places,
                   repository: widget.moodCheckInRepository,
                 ),
-                InfoPlaceholderScreen(
+                InfoContentScreen(
                   title: _copy.get('vision_mission'),
-                  message: _copy.get('vision_pending'),
+                  message: _copy.get('vision_content'),
                   icon: Icons.flag_outlined,
                   copy: _copy,
                   onMenu: _openMenu,
                 ),
-                InfoPlaceholderScreen(
+                InfoContentScreen(
                   title: _copy.get('privacy'),
-                  message: _copy.get('privacy_pending'),
+                  message: _copy.get('privacy_content'),
                   icon: Icons.lock_outline,
                   copy: _copy,
                   onMenu: _openMenu,
                 ),
-                InfoPlaceholderScreen(
+                InfoContentScreen(
                   title: _copy.get('terms'),
-                  message: _copy.get('terms_pending'),
+                  message: _copy.get('terms_content'),
                   icon: Icons.description_outlined,
                   copy: _copy,
                   onMenu: _openMenu,

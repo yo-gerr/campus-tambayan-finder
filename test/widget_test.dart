@@ -770,7 +770,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('Vision & Mission'), findsOneWidget);
-    expect(find.text('Pending review'), findsOneWidget);
+    expect(find.textContaining('VISION:'), findsOneWidget);
   });
 
   testWidgets('offers every agreed category even with no listing for it', (
@@ -834,7 +834,7 @@ void main() {
   });
 
   testWidgets(
-    'drawer opens approved placeholder destinations and shows version',
+    'drawer opens information destinations and shows version',
     (tester) async {
       await pumpPrototype(tester, openExplore: false);
 
@@ -845,25 +845,22 @@ void main() {
       await tester.tap(find.byKey(const Key('drawer-vision')));
       await tester.pumpAndSettle();
       expect(find.text('Vision & Mission'), findsOneWidget);
-      expect(find.text('Pending review'), findsOneWidget);
-      expect(
-        find.textContaining('Draft for Class Presentation'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('VISION:'), findsOneWidget);
+      expect(find.textContaining('MISSION:'), findsOneWidget);
 
       await tester.dragFrom(const Offset(2, 300), const Offset(280, 0));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('drawer-privacy')));
       await tester.pumpAndSettle();
       expect(find.text('Privacy'), findsOneWidget);
-      expect(find.textContaining('Draft for Class Presentation'), findsOneWidget);
+      expect(find.textContaining('Data Minimization'), findsOneWidget);
 
       await tester.dragFrom(const Offset(2, 300), const Offset(280, 0));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('drawer-terms')));
       await tester.pumpAndSettle();
       expect(find.text('Terms & Conditions'), findsOneWidget);
-      expect(find.textContaining('Draft for Class Presentation'), findsOneWidget);
+      expect(find.textContaining('Purpose & Scope'), findsOneWidget);
     },
   );
 

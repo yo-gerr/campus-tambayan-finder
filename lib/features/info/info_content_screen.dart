@@ -5,13 +5,12 @@ import '../../app/app_layout.dart';
 import '../../app/app_theme.dart';
 import '../home/app_chrome.dart';
 
-/// Shared layout for an information page whose copy is not approved yet.
+/// Shared layout for a static information page.
 ///
-/// The labelled placeholder keeps the destination navigable without inventing
-/// vision, privacy, or legal text. Replace [message] with client-approved copy
-/// when it arrives.
-class InfoPlaceholderScreen extends StatelessWidget {
-  const InfoPlaceholderScreen({
+/// Renders the supplied [title] and [message] without inventing vision,
+/// privacy, or legal text.
+class InfoContentScreen extends StatelessWidget {
+  const InfoContentScreen({
     required this.title,
     required this.message,
     required this.icon,
@@ -62,22 +61,6 @@ class InfoPlaceholderScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, size: 30, color: AppColors.inkStrong),
-                ),
-                const SizedBox(height: 18),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.demoContainer,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    copy.get('pending_review'),
-                    style: Theme.of(context).textTheme.labelSmall
-                        ?.copyWith(color: AppColors.onDemoContainer),
-                  ),
                 ),
                 const SizedBox(height: 18),
                 Text(
