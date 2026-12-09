@@ -4,6 +4,13 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-12-09 — Committed the wide-window home layout
+
+- Committed the previously uncommitted desktop hub in [`home_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/home_screen.dart): `HomeScreen` now selects `_DesktopHomeScreen` at 600 pixels and wider, with the ≥860-pixel variant placing the bubble chain on the left and the student figure on the right inside a 1120-pixel content cap. The phone layout moved into `_MobileHomeScreen` without behavior changes.
+- [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md) now records the wide home variant and notes that desktop widths above 600 pixels are not yet test-covered.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean. The ≥860-pixel branch is not exercised by tests (they top out at 600×960), and no interactive desktop-width pass was run.
+- Remaining: desktop-width QA at 1280–1920 pixels, a width cap for the detail/filter sheets, keyboard focus and hover cues for the speech bubbles, and a visible refresh affordance for non-touch input. There is still no native Windows target; the browser preview remains the only desktop channel.
+
 ### 2026-12-09 — Removed draft and "pending review" labels from the info pages
 
 - Renamed [`info_placeholder_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/info_content_screen.dart) to `InfoContentScreen` and removed the "Pending review" chip from the shared layout at the owner's request. The Vision & Mission, Privacy, and Terms screens now present the copy directly.

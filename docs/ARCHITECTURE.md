@@ -101,10 +101,10 @@ This layout is an implementation detail for the current MVP, not a commitment to
 `lib/app/app_layout.dart` is the single source for width bands, page margins, readable content width, drawer sizing, sheet height, and the large-text threshold. Screens use `AppResponsiveBuilder` when they need the local box or `AppLayout.of(context)` when the screen size is enough; they should not re-derive breakpoints with ad-hoc `MediaQuery` checks.
 
 - Bands are coarse because the product targets phones: compact below 360 logical pixels, regular from 360 to 599, and expanded at 600 or wider.
-- Page margins are 16 on compact widths and 24 otherwise. List-based pages use `contentInset`, which keeps the 24 margin and caps content at 600 logical pixels, adding a centered gutter on wide screens. The home hub stays full-bleed and sizes its bubbles proportionally.
+- Page margins are 16 on compact widths and 24 otherwise. List-based pages use `contentInset`, which keeps the 24 margin and caps content at 600 logical pixels, adding a centered gutter on wide screens. The home hub is full-bleed on phones; at 600 pixels and wider it switches to the wide-window composition in `home_screen.dart`, caps its content at 1120 logical pixels, and sizes the bubble chain from the window height. From 860 pixels the bubble chain sits on the left with the student figure on the right; 600–859 pixels stack them.
 - Text scale above 1.3 counts as large text. Rows that would otherwise overflow stack instead: the detail fact tiles, the Explore campus label above its selector, and the filter sheet's reset/apply actions. Sheets also gain height (up to 95% of the window) so their content stays reachable.
 - The sidebar is most of a phone width but never wider than 320 logical pixels, and interactive rows keep a 48-pixel minimum height.
-- `test/app_layout_test.dart` covers the utility, while `test/widget_test.dart` checks the home hub and drawer across 320, 360, 390, 430, and 600-pixel widths at 1.0, 1.5, and 2.0 text scale, plus a long-content pass at the narrowest size.
+- `test/app_layout_test.dart` covers the utility, while `test/widget_test.dart` checks the home hub and drawer across 320, 360, 390, 430, and 600-pixel widths at 1.0, 1.5, and 2.0 text scale, plus a long-content pass at the narrowest size. Desktop widths above 600 pixels, including the home hub's ≥860-pixel variant, are not covered yet.
 
 ### Third-party credits
 
