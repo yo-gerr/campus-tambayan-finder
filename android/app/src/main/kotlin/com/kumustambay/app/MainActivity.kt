@@ -1,4 +1,4 @@
-package com.example.campus_tambayan_finder
+package com.kumustambay.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -35,7 +35,7 @@ The handoff is a lightweight, version-controlled coordination log, not a live sy
 | Visual direction (provisional) | Cream/sky/navy/blue speech-bubble palette, Fredoka headings with Nunito body text, flat shapes with hard undersides, 24 px margins (16 px on compact widths), 8 px grid, and 48 dp targets. Branding remains provisional |
 | Initial coverage | Malinta, particularly near PLV Annex and CPAG |
 | Platform | Android |
-| Product name and wordmark | Confirmed November 5, 2026: the displayed app name and supplied home wordmark are "Kumus Tambay". The internal package/application ID and GitHub repository name remain unchanged; final logo treatment is open |
+| Product name and wordmark | Confirmed November 5, 2026: the displayed app name and supplied home wordmark are "Kumus Tambay". Renamed December 15, 2026: the local folder and GitHub repository are `kumus-tambay`, the Dart package is `kumus_tambay`, and the Android namespace/application ID is `com.kumustambay.app`; a fresh install is accepted. Final logo treatment is open |
 | App languages | Filipino (Tagalog) and English |
 | Requested delivery | Installable Android APK for class presentation/testing; no Google Play release |
 | Web preview | Browser build published to GitHub Pages so the client can review changes without reinstalling the APK. Review channel only; the APK remains the deliverable |
@@ -84,7 +84,7 @@ A browser build of the same app is published to GitHub Pages so the client can r
 To reproduce the deployed build locally, pass the same base href and configuration the workflow uses:
 
 ```powershell
-flutter build web --release --base-href "/campus-tambayan-finder/" --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+flutter build web --release --base-href "/kumus-tambay/" --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
 GitHub Pages serves project sites from `/<repository>/`, so `--base-href` must match the repository name or every asset request 404s. The preview has no password; treat anything the app can read as public.

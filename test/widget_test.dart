@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
-import 'package:campus_tambayan_finder/app/app_theme.dart';
-import 'package:campus_tambayan_finder/app/tambayan_app.dart';
-import 'package:campus_tambayan_finder/features/places/open_status_badge.dart';
-import 'package:campus_tambayan_finder/features/places/opening_hours.dart';
-import 'package:campus_tambayan_finder/features/places/place.dart';
-import 'package:campus_tambayan_finder/features/places/place_card.dart';
-import 'package:campus_tambayan_finder/features/places/place_categories.dart';
-import 'package:campus_tambayan_finder/features/places/place_detail_sheet.dart';
-import 'package:campus_tambayan_finder/features/places/place_photo.dart';
-import 'package:campus_tambayan_finder/features/places/places_repository.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
+import 'package:kumus_tambay/app/app_theme.dart';
+import 'package:kumus_tambay/app/tambayan_app.dart';
+import 'package:kumus_tambay/features/places/open_status_badge.dart';
+import 'package:kumus_tambay/features/places/opening_hours.dart';
+import 'package:kumus_tambay/features/places/place.dart';
+import 'package:kumus_tambay/features/places/place_card.dart';
+import 'package:kumus_tambay/features/places/place_categories.dart';
+import 'package:kumus_tambay/features/places/place_detail_sheet.dart';
+import 'package:kumus_tambay/features/places/place_photo.dart';
+import 'package:kumus_tambay/features/places/places_repository.dart';
 
 class _TestPlacesRepository implements PlacesRepository {
   @override

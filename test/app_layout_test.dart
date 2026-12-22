@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_layout.dart';
+import 'package:kumus_tambay/app/app_layout.dart';
 
 void main() {
   group('AppLayout window bands', () {

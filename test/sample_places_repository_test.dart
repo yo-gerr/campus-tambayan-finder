@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/features/places/places_repository.dart';
-import 'package:campus_tambayan_finder/features/places/sample_places_repository.dart';
+import 'package:kumus_tambay/features/places/places_repository.dart';
+import 'package:kumus_tambay/features/places/sample_places_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

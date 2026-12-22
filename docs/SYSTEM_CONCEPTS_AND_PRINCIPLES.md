@@ -214,7 +214,7 @@ Each principle includes a **Simple Definition**, its **Exact Technical Implement
 * **Simple Definition:**  
   Intent handoff passes specific destination data from one application to another using standardized deep-linking protocols.
 * **Under the Hood (Implementation in Kumus Tambay):**  
-  When a student taps **Directions**, [`google_maps_directions.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/google_maps_directions.dart) constructs an external HTTPS intent URL:
+  When a student taps **Directions**, [`google_maps_directions.dart`](../lib/features/places/google_maps_directions.dart) constructs an external HTTPS intent URL:
   
   $$\text{https://www.google.com/maps/dir/?api=1\&destination=LATITUDE,LONGITUDE}$$
   

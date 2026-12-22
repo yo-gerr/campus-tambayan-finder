@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
-import 'package:campus_tambayan_finder/app/app_licenses.dart';
-import 'package:campus_tambayan_finder/features/info/credits_screen.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
+import 'package:kumus_tambay/app/app_licenses.dart';
+import 'package:kumus_tambay/features/info/credits_screen.dart';
 
 void main() {
   testWidgets('lists credits and opens the license page', (tester) async {

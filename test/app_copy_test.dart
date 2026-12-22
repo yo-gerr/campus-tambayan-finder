@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
 
 void main() {
   test('literal copy keys used in lib resolve in both languages', () {

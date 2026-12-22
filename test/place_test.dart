@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/features/places/place.dart';
+import 'package:kumus_tambay/features/places/place.dart';
 
 Map<String, dynamic> _row({
   Object? photoUrl,

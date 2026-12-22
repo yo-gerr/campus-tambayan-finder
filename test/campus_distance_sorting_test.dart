@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/features/map/campus_map_anchors.dart';
+import 'package:kumus_tambay/features/map/campus_map_anchors.dart';
 
 void main() {
   test('anchorForCampus returns correct anchor for PLV Annex and CPAG', () {

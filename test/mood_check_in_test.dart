@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
-import 'package:campus_tambayan_finder/features/mood/mood_check_in.dart';
-import 'package:campus_tambayan_finder/features/mood/mood_check_in_repository.dart';
-import 'package:campus_tambayan_finder/features/mood/mood_info_screen.dart';
-import 'package:campus_tambayan_finder/features/places/place.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
+import 'package:kumus_tambay/features/mood/mood_check_in.dart';
+import 'package:kumus_tambay/features/mood/mood_check_in_repository.dart';
+import 'package:kumus_tambay/features/mood/mood_info_screen.dart';
+import 'package:kumus_tambay/features/places/place.dart';
 
 class _FakeMoodRepository implements MoodCheckInRepository {
   final List<MoodCheckIn> submissions = [];

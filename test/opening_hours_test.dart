@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/features/places/opening_hours.dart';
+import 'package:kumus_tambay/features/places/opening_hours.dart';
 
 /// 2026-11-02 is a Monday. Manila is UTC+8, so Manila 08:00 is UTC 00:00.
 DateTime _utc(int day, int hour, [int minute = 0]) =>

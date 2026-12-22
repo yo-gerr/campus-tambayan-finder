@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
-import 'package:campus_tambayan_finder/features/places/place_categories.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
+import 'package:kumus_tambay/features/places/place_categories.dart';
 
 void main() {
   test('covers every agreed category with a stable key and both languages', () {

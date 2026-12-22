@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:campus_tambayan_finder/features/places/opening_hours.dart';
-import 'package:campus_tambayan_finder/features/places/place.dart';
-import 'package:campus_tambayan_finder/features/places/places_cache.dart';
+import 'package:kumus_tambay/features/places/opening_hours.dart';
+import 'package:kumus_tambay/features/places/place.dart';
+import 'package:kumus_tambay/features/places/places_cache.dart';
 
 const _place = Place(
   id: 'saved-place',

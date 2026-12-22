@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/features/places/place.dart';
-import 'package:campus_tambayan_finder/features/places/places_cache.dart';
-import 'package:campus_tambayan_finder/features/places/places_remote_source.dart';
-import 'package:campus_tambayan_finder/features/places/places_repository.dart';
-import 'package:campus_tambayan_finder/features/places/synced_places_repository.dart';
+import 'package:kumus_tambay/features/places/place.dart';
+import 'package:kumus_tambay/features/places/places_cache.dart';
+import 'package:kumus_tambay/features/places/places_remote_source.dart';
+import 'package:kumus_tambay/features/places/places_repository.dart';
+import 'package:kumus_tambay/features/places/synced_places_repository.dart';
 
 const _bundledPlace = Place(
   id: 'bundled-place',

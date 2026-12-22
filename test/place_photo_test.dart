@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_theme.dart';
-import 'package:campus_tambayan_finder/features/places/place.dart';
-import 'package:campus_tambayan_finder/features/places/place_photo.dart';
+import 'package:kumus_tambay/app/app_theme.dart';
+import 'package:kumus_tambay/features/places/place.dart';
+import 'package:kumus_tambay/features/places/place_photo.dart';
 
 Place _place({
   String? photoUrl,

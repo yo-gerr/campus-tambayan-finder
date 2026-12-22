@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:campus_tambayan_finder/app/app_copy.dart';
-import 'package:campus_tambayan_finder/features/places/google_maps_directions.dart';
-import 'package:campus_tambayan_finder/features/places/place.dart';
-import 'package:campus_tambayan_finder/features/places/place_detail_sheet.dart';
+import 'package:kumus_tambay/app/app_copy.dart';
+import 'package:kumus_tambay/features/places/google_maps_directions.dart';
+import 'package:kumus_tambay/features/places/place.dart';
+import 'package:kumus_tambay/features/places/place_detail_sheet.dart';
 
 const _place = Place(
   id: 'verified-place',

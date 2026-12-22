@@ -4,54 +4,67 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-12-15 — Renamed the project identity to Kumus Tambay
+
+- Owner approved **Option B**: rename local folder, GitHub repository, Dart package, and Android application ID, accepting a fresh install on demo devices.
+- [`pubspec.yaml`](../pubspec.yaml): package renamed `campus_tambayan_finder` → `kumus_tambay`, and the placeholder description replaced with a real one. [`android/app/build.gradle.kts`](../android/app/build.gradle.kts): `namespace` and `applicationId` → `com.kumustambay.app`; the stale "specify your own application ID" TODO was removed. `MainActivity.kt` moved to `android/app/src/main/kotlin/com/kumustambay/app/` and its package declaration updated; the empty `com/example` tree was deleted.
+- All 16 test files now import `package:kumus_tambay/…`. No `lib/` imports changed because they are relative.
+- [`android/settings.gradle.kts`](../android/settings.gradle.kts): Android Gradle Plugin `9.1.0` → `9.1.1` because the locally installed Flutter 3.50.3 refuses to build with 9.1.0. This is a build-toolchain fix, not part of the rename.
+- [`README.md`](../README.md): the local build snippet now uses `--base-href "/kumus-tambay/"`; the naming row records the new identifiers. [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md) branding rows now supersede the earlier "keep internal identifiers unchanged" decision.
+- The 103 absolute `file:///C:/Users/roger/Downloads/GitHub/commission/…` links in `docs/` were converted to repository-relative paths so a folder or repository rename no longer breaks them.
+- Validation: `flutter test` passed **115/115**; `flutter analyze` reports **30 `deprecated_member_use` infos** for `package:flutter/material.dart`, all pre-existing fallout of the newer local SDK (see below) and none introduced here; `flutter build apk --release` produced a 180,933,071-byte APK whose manifest reports `package='com.kumustambay.app'`, `versionCode='1'`, label `Kumus Tambay`; a **fresh install** on the `Medium_Phone` AVD (Android 17) launched without a crash and logged `Shared listings loaded: 5 places`; `flutter build web --release --base-href "/kumus-tambay/"` succeeded and `build/web/index.html` contains `<base href="/kumus-tambay/">`.
+- Toolchain drift found, not resolved: the local Flutter is **3.50.3** while [`.github/workflows/web-preview.yml`](../.github/workflows/web-preview.yml) pins **3.47.9**. Any local `flutter pub get` therefore rewrites SDK-pinned `meta`, `test_api`, `vector_math`, and adds `listen`, and every `package:flutter/material.dart` import is flagged. `pubspec.lock` was left at its committed state instead of folding that churn into this change.
+- The local folder is now `kumus-tambay`. The GitHub repository is still `campus-tambayan-finder` until the owner renames it, so a push to `master` redeploys the web preview at the existing `/campus-tambayan-finder/` URL.
+- Supabase check before committing: the rename touches no `lib/`, workflow, web, or SQL file, and the workflow's `SUPABASE_URL` / publishable key are unchanged. Live read-only checks returned 5 `places` rows with their `place_photos`, 3 mood rows for `sample-uyu-cha`, HTTP 200 for a Storage cover photo, and permissive CORS preflights for both mood `POST` and places `GET` from the GitHub Pages origin. No test row was inserted. The old `com.example.campus_tambayan_finder` build was uninstalled from the emulator; the previous release APK in `build/` is git-ignored and untouched.
+
 ### 2026-12-09 — Committed the wide-window home layout
 
-- Committed the previously uncommitted desktop hub in [`home_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/home_screen.dart): `HomeScreen` now selects `_DesktopHomeScreen` at 600 pixels and wider, with the ≥860-pixel variant placing the bubble chain on the left and the student figure on the right inside a 1120-pixel content cap. The phone layout moved into `_MobileHomeScreen` without behavior changes.
-- [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md) now records the wide home variant and notes that desktop widths above 600 pixels are not yet test-covered.
+- Committed the previously uncommitted desktop hub in [`home_screen.dart`](../lib/features/home/home_screen.dart): `HomeScreen` now selects `_DesktopHomeScreen` at 600 pixels and wider, with the ≥860-pixel variant placing the bubble chain on the left and the student figure on the right inside a 1120-pixel content cap. The phone layout moved into `_MobileHomeScreen` without behavior changes.
+- [`ARCHITECTURE.md`](../docs/ARCHITECTURE.md) now records the wide home variant and notes that desktop widths above 600 pixels are not yet test-covered.
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean. The ≥860-pixel branch is not exercised by tests (they top out at 600×960), and no interactive desktop-width pass was run.
 - Remaining: desktop-width QA at 1280–1920 pixels, a width cap for the detail/filter sheets, keyboard focus and hover cues for the speech bubbles, and a visible refresh affordance for non-touch input. There is still no native Windows target; the browser preview remains the only desktop channel.
 
 ### 2026-12-09 — Removed draft and "pending review" labels from the info pages
 
-- Renamed [`info_placeholder_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/info_content_screen.dart) to `InfoContentScreen` and removed the "Pending review" chip from the shared layout at the owner's request. The Vision & Mission, Privacy, and Terms screens now present the copy directly.
-- Removed the "Demo … (Draft for Class Presentation)" prefixes and the closing "pending client sign-off / formal legal review" notes from the English and Tagalog strings in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart); renamed the keys to `vision_content`, `privacy_content`, and `terms_content`, and deleted `pending_review`.
-- Updated [`tambayan_app.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/tambayan_app.dart), [`app_drawer.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/app_drawer.dart), and [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) (assertions now check real page content instead of the draft banner).
-- Docs: [`README.md`](file:///C:/Users/roger/Downloads/GitHub/commission/README.md), [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), and [`MVP_PLAN.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md) now describe these as static information pages. Also corrected stale statements that called mood check-in a non-storing preview; the brief already records it as implemented with Supabase and 90-day retention.
-- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean. [`home_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/home_screen.dart) still has untracked-by-me uncommitted desktop-layout work and was not touched.
+- Renamed [`info_placeholder_screen.dart`](../lib/features/info/info_content_screen.dart) to `InfoContentScreen` and removed the "Pending review" chip from the shared layout at the owner's request. The Vision & Mission, Privacy, and Terms screens now present the copy directly.
+- Removed the "Demo … (Draft for Class Presentation)" prefixes and the closing "pending client sign-off / formal legal review" notes from the English and Tagalog strings in [`app_copy.dart`](../lib/app/app_copy.dart); renamed the keys to `vision_content`, `privacy_content`, and `terms_content`, and deleted `pending_review`.
+- Updated [`tambayan_app.dart`](../lib/app/tambayan_app.dart), [`app_drawer.dart`](../lib/features/home/app_drawer.dart), and [`widget_test.dart`](../test/widget_test.dart) (assertions now check real page content instead of the draft banner).
+- Docs: [`README.md`](../README.md), [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md), [`ARCHITECTURE.md`](../docs/ARCHITECTURE.md), and [`MVP_PLAN.md`](../docs/MVP_PLAN.md) now describe these as static information pages. Also corrected stale statements that called mood check-in a non-storing preview; the brief already records it as implemented with Supabase and 90-day retention.
+- Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean. [`home_screen.dart`](../lib/features/home/home_screen.dart) still has untracked-by-me uncommitted desktop-layout work and was not touched.
 - Remaining: final client sign-off of the vision/mission text and qualified legal review of the Privacy and Terms text are still open; the app no longer advertises that status. Other demo wording was intentionally left alone and still needs an owner decision: the Credits intro/sample-listings notes, the launch guide's "prototype works with sample data only" line, and unused copy keys `mood_demo_notice`, `mood_preview_submit`, and `open_now_unknown`.
 
 ### 2026-11-26 — Removed obsolete documentation and intake template files
 
 - Deleted obsolete documentation and unused template files (`docs/TECHNICAL_PRINCIPLES.md`, `docs/REFERENCES.md`, `docs/LISTING_DATA_TEMPLATE.md`, and `docs/templates/`).
-- Updated [`README.md`](file:///C:/Users/roger/Downloads/GitHub/commission/README.md) and [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) to reference [`SYSTEM_CONCEPTS_AND_PRINCIPLES.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SYSTEM_CONCEPTS_AND_PRINCIPLES.md) (Version 2) and [`CLIENT_APP_GUIDE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/CLIENT_APP_GUIDE.md).
+- Updated [`README.md`](../README.md) and [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md) to reference [`SYSTEM_CONCEPTS_AND_PRINCIPLES.md`](../docs/SYSTEM_CONCEPTS_AND_PRINCIPLES.md) (Version 2) and [`CLIENT_APP_GUIDE.md`](../docs/CLIENT_APP_GUIDE.md).
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
 
 ### 2026-11-26 — Processed client establishment photos and linked offline photo galleries
 
 - Processed 23 client HEIC photos from `ESTABLISHMENT PHOTOS/` and converted them to web/mobile-compatible high-quality JPEGs in `assets/photos/<place-id>/`.
-- Added asset paths to [`pubspec.yaml`](file:///C:/Users/roger/Downloads/GitHub/commission/pubspec.yaml) and linked `photoAsset` / `photos` gallery array in [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
+- Added asset paths to [`pubspec.yaml`](../pubspec.yaml) and linked `photoAsset` / `photos` gallery array in [`sample_places.json`](../assets/data/sample_places.json) for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
 - Generated `generated_photos_insert.sql` with ready-to-run Supabase Storage URLs and `public.place_photos` database `INSERT` statements.
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner uploading converted JPEGs to Supabase Storage bucket `places-photos` and executing `generated_photos_insert.sql` in Supabase SQL Editor.
 
 ### 2026-11-22 — Enhanced visual onboarding and in-app instructions to align with real app features
 
-- Redesigned illustration previews in [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).
-- Updated bilingual translation strings in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) to accurately detail all active app capabilities (Campus Distance Sorting, Pull-to-Refresh sync, Asia/Manila live schedules, Google Maps directions, active Mood Check-in flow, and top-right sidebar menu controls).
+- Redesigned illustration previews in [`visual_onboarding_screen.dart`](../lib/features/onboarding/visual_onboarding_screen.dart) using realistic app UI card snapshots (real client establishment names like **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, real **Bukas ngayon** open status badges, real 3-stat bars (`₱45–₱120`, `Indoor`, `60–70 Pax`), real campus selectors, and real Google Maps directions buttons).
+- Updated bilingual translation strings in [`app_copy.dart`](../lib/app/app_copy.dart) to accurately detail all active app capabilities (Campus Distance Sorting, Pull-to-Refresh sync, Asia/Manila live schedules, Google Maps directions, active Mood Check-in flow, and top-right sidebar menu controls).
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
 
 ### 2026-11-22 — Restored the About section in place details
 
-- Uncommented the About heading and description block in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) and its `description` local, and reverted the ordering comment. This resolves the temporary hide recorded below; no commented-out code remains for that section. No copy-key changes were needed — `about` was already defined in both languages.
+- Uncommented the About heading and description block in [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) and its `description` local, and reverted the ordering comment. This resolves the temporary hide recorded below; no commented-out code remains for that section. No copy-key changes were needed — `about` was already defined in both languages.
 - No test changes: no test asserted the section's absence, and the copy-key guard test from earlier still covers the key. A direct widget test for the About section remains optional.
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
 
 ### 2026-11-22 — Temporarily hid the About section in place details
 
-- Commented out the About heading and description in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart), plus their `description` local (otherwise an unused-variable warning), with TODOs marking how to restore them. The ordering comment marks item 6 as temporarily hidden, and a stale comment about the Hours row sharing the status wording was corrected.
+- Commented out the About heading and description in [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart), plus their `description` local (otherwise an unused-variable warning), with TODOs marking how to restore them. The ordering comment marks item 6 as temporarily hidden, and a stale comment about the Hours row sharing the status wording was corrected.
 - `lib/app/app_copy.dart` is unchanged: the `about` key remains defined but unused, and `app_copy_test.dart` only flags keys that are used but missing. No test changes — no test asserted the About text, and asserting its absence would lock in temporary behavior.
 - This is intentionally commented-out code, which the repository's PR guidance asks reviewers to catch. Decide before release whether to restore it or delete the block outright.
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
@@ -59,8 +72,8 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-22 — Put the address above the expandable hours in Details
 
-- Reordered [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) so Details reads Address → Hours. Previously the hours row came first, so expanding "See full week" grew it by up to seven day rows and pushed the address below the fold. Now the expansion happens below the address and displaces nothing else in the card. Added keys `place-detail-address` / `place-detail-hours` to both row variants (structured and free-text hours).
-- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) asserts the address precedes hours for both the expandable and free-text cases, and that the address row's position is unchanged after expanding the week. Two initial failures were test setup, not app bugs: the fixture had no address, and the lazy `ListView` had not built the Details rows yet; both were corrected.
+- Reordered [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) so Details reads Address → Hours. Previously the hours row came first, so expanding "See full week" grew it by up to seven day rows and pushed the address below the fold. Now the expansion happens below the address and displaces nothing else in the card. Added keys `place-detail-address` / `place-detail-hours` to both row variants (structured and free-text hours).
+- [`widget_test.dart`](../test/widget_test.dart) asserts the address precedes hours for both the expandable and free-text cases, and that the address row's position is unchanged after expanding the week. Two initial failures were test setup, not app bugs: the fixture had no address, and the lazy `ListView` had not built the Details rows yet; both were corrected.
 - Validation: `flutter analyze` clean (**0 issues**), all 115 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
 
@@ -68,55 +81,55 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 - Stat cells now read icon → value → label in both normal and large-text layouts, reversing the earlier label-first choice. The two-line "Estimated spend" label wraps underneath without pushing `₱30–₱150` below `Indoor` and `100 Pax`; the `Semantics` label is unchanged.
 - The Hours row is now a pure disclosure ("Hours" + "See full week"/"Hide" + chevron). Removed its duplicated next-open line, its `Today:` line, and the unused `status` parameter. The status pill and the top summary remain the single statements of open/closed and next-open time; the expanded week with today highlighted is unchanged.
-- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) now asserts the three value tops align at 320px with `₱30–₱150`, that the next-open text and `Today:` appear only once (at the top), and that expansion still switches to "Hide".
+- [`widget_test.dart`](../test/widget_test.dart) now asserts the three value tops align at 320px with `₱30–₱150`, that the next-open text and `Today:` appear only once (at the top), and that expansion still switches to "Hide".
 - Validation: `flutter analyze` clean (**0 issues**), all 114 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner should confirm the proposed Tagalog wording recorded below. Supabase SQL update and client photo upload still outstanding.
 
 ### 2026-11-22 — Moved capacity into the at-a-glance stat bar
 
 - Supersedes the "Streamlined the place-detail flow" entry below on one point: capacity now sits with estimated spend and setting as a third stat cell instead of a full-width row under Details. Owner chose this after reviewing the client data — all five bundled notes are 5–9 characters (`20 Pax` through `60–70 Pax`). A blank note simply omits the third cell; long free text will wrap in the cell (accepted tradeoff, no fallback card).
-- Added index-based keys to stat cells for assertions. [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) now checks the three/two-cell cases and a 320px render with the longest real note.
+- Added index-based keys to stat cells for assertions. [`widget_test.dart`](../test/widget_test.dart) now checks the three/two-cell cases and a 320px render with the longest real note.
 - Validation: `flutter analyze` clean (**0 issues**), all 114 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner should confirm the proposed Tagalog wording recorded in the entry below. Supabase SQL update and client photo upload still outstanding.
 
 ### 2026-11-22 — Added missing translation keys behind lowercase UI labels
 
-- The detail sheet's `About` heading rendered as lowercase `about` because `AppCopy.get()` returns the key verbatim when a translation is missing. Added `about`, `today` (hours row), and `external_link_failed` (credits link error) to [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) in English and Tagalog; the Tagalog wording is a proposal, not owner-approved copy.
-- Added [`app_copy_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/app_copy_test.dart), which scans literal `copy.get('…')` uses under `lib/` and fails when any key resolves to itself in either language.
+- The detail sheet's `About` heading rendered as lowercase `about` because `AppCopy.get()` returns the key verbatim when a translation is missing. Added `about`, `today` (hours row), and `external_link_failed` (credits link error) to [`app_copy.dart`](../lib/app/app_copy.dart) in English and Tagalog; the Tagalog wording is a proposal, not owner-approved copy.
+- Added [`app_copy_test.dart`](../test/app_copy_test.dart), which scans literal `copy.get('…')` uses under `lib/` and fails when any key resolves to itself in either language.
 - Validation: `flutter analyze` clean (**0 issues**), all 113 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner should confirm the proposed Tagalog wording. Supabase SQL update and client photo upload still outstanding.
 
 ### 2026-11-22 — Streamlined the place-detail flow
 
-- Supersedes the earlier 2026-11-22 entry below. [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) now shows capacity in one place only: a full-width row in the grouped Details card (the arbitrary short/long split and `_shortCapacityLength` are gone). Added a "Closes 8:00 PM" / "Opens Monday 8:00 AM" summary under the place name, sharing one status helper with the expandable hours row. Restored the visible "See full week" / "Hide" cue, slimmed the no-photo placeholder from 112px to 72px (real photos stay 210px), and made stat cells read label → value at every text scale.
-- [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart) was failing at the "See full week" step because that visible label had been removed; updated it for the taller scroll reach and the 72px placeholder, and added coverage for the time summary plus long and blank capacity notes.
+- Supersedes the earlier 2026-11-22 entry below. [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) now shows capacity in one place only: a full-width row in the grouped Details card (the arbitrary short/long split and `_shortCapacityLength` are gone). Added a "Closes 8:00 PM" / "Opens Monday 8:00 AM" summary under the place name, sharing one status helper with the expandable hours row. Restored the visible "See full week" / "Hide" cue, slimmed the no-photo placeholder from 112px to 72px (real photos stay 210px), and made stat cells read label → value at every text scale.
+- [`widget_test.dart`](../test/widget_test.dart) was failing at the "See full week" step because that visible label had been removed; updated it for the taller scroll reach and the 72px placeholder, and added coverage for the time summary plus long and blank capacity notes.
 - Validation: `flutter analyze` clean (**0 issues**), all 112 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner still needs to run the Supabase SQL update and upload client photos. Client data import decisions remain open.
 
 ### 2026-11-22 — Grouped detail-sheet facts under a Details heading
 
-- Reworked [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart): price and setting remain side-by-side tiles in `_facts()`, while capacity now renders as a trimmed, conditional full-width `_InfoCard` under a new `Details` section heading, followed by hours and address. Added a doc comment explaining why capacity is separate; the "Roomy" amenity pill is unchanged. The `details` and `capacity_label` keys in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) already existed in the working tree, so no copy edit was needed.
+- Reworked [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart): price and setting remain side-by-side tiles in `_facts()`, while capacity now renders as a trimmed, conditional full-width `_InfoCard` under a new `Details` section heading, followed by hours and address. Added a doc comment explaining why capacity is separate; the "Roomy" amenity pill is unchanged. The `details` and `capacity_label` keys in [`app_copy.dart`](../lib/app/app_copy.dart) already existed in the working tree, so no copy edit was needed.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner still needs to run the Supabase SQL update and upload client photos. Client data import decisions remain open.
 
 ### 2026-11-11 — Refined fact tile label for seating capacity
 
-- Added `capacity_label` translation key in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) (`"Capacity"` / `"Kapasidad"`) and updated `_facts()` on [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart).
+- Added `capacity_label` translation key in [`app_copy.dart`](../lib/app/app_copy.dart) (`"Capacity"` / `"Kapasidad"`) and updated `_facts()` on [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
 
 ### 2026-11-11 — Geocoded real client coordinates and enabled Google Maps directions
 
-- Updated [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) and [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) with exact real coordinates for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
+- Updated [`sample_places.json`](../assets/data/sample_places.json) and [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) with exact real coordinates for all 5 client establishments (**Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, **Izza Snack**, and **Nganibaya Eatery**).
 - Enabled `locationVerified = true` so the **Directions** button opens Google Maps turn-by-turn navigation directly to each place's location pin (`https://www.google.com/maps/dir/?api=1&destination=LAT,LNG`).
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading photos when available.
 
 ### 2026-11-11 — Updated client initial seed and added seating capacity display
 
-- Added `capacityNote` string field to [`Place`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place.dart) model and displayed seating capacity (e.g. `20 Pax`, `100 Pax`) under facts on [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart).
-- Replaced sample places in [`sample_places.json`](file:///C:/Users/roger/Downloads/GitHub/commission/assets/data/sample_places.json) with the 4 approved client establishments from [`DATA_FROM_CLIENT.MD`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/DATA_FROM_CLIENT.MD): **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, and **Nganibaya Eatery** (*Izza Snack excluded pending display permission*).
-- Updated [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) schema and master setup SQL query.
+- Added `capacityNote` string field to [`Place`](../lib/features/places/place.dart) model and displayed seating capacity (e.g. `20 Pax`, `100 Pax`) under facts on [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart).
+- Replaced sample places in [`sample_places.json`](../assets/data/sample_places.json) with the 4 approved client establishments from [`DATA_FROM_CLIENT.MD`](../docs/DATA_FROM_CLIENT.MD): **Dons Coffeelicious**, **Uyu Cha**, **Ai-Cha**, and **Nganibaya Eatery** (*Izza Snack excluded pending display permission*).
+- Updated [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) schema and master setup SQL query.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor and uploading client establishment photos when available.
 
@@ -158,29 +171,29 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-10 — Fixed offstage native map texture flickering on keyboard focus
 
-- Updated [`tambayan_app.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/tambayan_app.dart) to unmount `PlacesMapScreen` when `_section != AppSection.map`.
+- Updated [`tambayan_app.dart`](../lib/app/tambayan_app.dart) to unmount `PlacesMapScreen` when `_section != AppSection.map`.
 - This eliminates native Android `TextureView` / `AndroidView` surface inset resize flickering when soft keyboard slides up on `MoodInfoScreen` or other non-map screens.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client final dataset and legal copy sign-offs.
 
 ### 2026-11-10 — Refined client app guide with non-technical walkthrough and screenshot placeholders
 
-- Rewrote [`CLIENT_APP_GUIDE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/CLIENT_APP_GUIDE.md) into an engaging, non-technical feature walkthrough tailored for client presentation.
+- Rewrote [`CLIENT_APP_GUIDE.md`](../docs/CLIENT_APP_GUIDE.md) into an engaging, non-technical feature walkthrough tailored for client presentation.
 - Added explicit image placeholders (`![Screenshot ...](...)`) and 7 screenshot capture annotations with recommended filenames in `docs/screenshots/`.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: capturing PNG screenshots for the 7 presentation placeholders.
 
 ### 2026-11-10 — Updated visual onboarding pages and in-app guide sections
 
-- Added 4th visual page (`_MoodIllustration`) to [`visual_onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/visual_onboarding_screen.dart) covering anonymous Mood Check-ins.
-- Added 6th guide section (`guide_mood_title`) to [`onboarding_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/onboarding/onboarding_screen.dart).
-- Updated bilingual translation strings in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) to accurately describe Campus Distance Sorting, Pull-to-Refresh sync, Google Maps directions, active Mood Check-in flow, and top-right sidebar menu controls.
+- Added 4th visual page (`_MoodIllustration`) to [`visual_onboarding_screen.dart`](../lib/features/onboarding/visual_onboarding_screen.dart) covering anonymous Mood Check-ins.
+- Added 6th guide section (`guide_mood_title`) to [`onboarding_screen.dart`](../lib/features/onboarding/onboarding_screen.dart).
+- Updated bilingual translation strings in [`app_copy.dart`](../lib/app/app_copy.dart) to accurately describe Campus Distance Sorting, Pull-to-Refresh sync, Google Maps directions, active Mood Check-in flow, and top-right sidebar menu controls.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client final dataset and legal copy sign-offs.
 
 ### 2026-11-10 — Updated onboarding, instructions, and project documentation
 
-- Updated [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [ARCHITECTURE.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), and [README.md](file:///C:/Users/roger/Downloads/GitHub/commission/README.md) to record active features (Mood Check-in flow with Supabase & offline queue, Campus Distance Sorting, Pull-to-Refresh sync, and top-right menu controls).
+- Updated [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md), [ARCHITECTURE.md](../docs/ARCHITECTURE.md), and [README.md](../README.md) to record active features (Mood Check-in flow with Supabase & offline queue, Campus Distance Sorting, Pull-to-Refresh sync, and top-right menu controls).
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client final dataset and copy sign-offs.
 
@@ -199,80 +212,80 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-10 — Implemented Campus Distance Sorting for Explore place list
 
-- Added `anchorForCampus` and `distanceMetersBetween` helpers to [`campus_map_anchors.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/campus_map_anchors.dart).
-- Updated [`places_explore_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/places_explore_screen.dart) to sort filtered place results by straight-line Haversine distance from the selected campus anchor (**PLV Annex** vs **CPAG**).
-- Added unit tests in [`campus_distance_sorting_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/campus_distance_sorting_test.dart).
+- Added `anchorForCampus` and `distanceMetersBetween` helpers to [`campus_map_anchors.dart`](../lib/features/map/campus_map_anchors.dart).
+- Updated [`places_explore_screen.dart`](../lib/features/places/places_explore_screen.dart) to sort filtered place results by straight-line Haversine distance from the selected campus anchor (**PLV Annex** vs **CPAG**).
+- Added unit tests in [`campus_distance_sorting_test.dart`](../test/campus_distance_sorting_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Wired Supabase mood repository in main.dart and fixed review submit button label
 
-- Fixed `main.dart` ([`main.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/main.dart)) to instantiate `SupabaseMoodCheckInRepository(Supabase.instance.client)` when `AppConfig.hasSharedListings` is true, enabling live Supabase inserts into `public.mood_check_ins`.
-- Added `'mood_submit'` translation key in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) (`"Submit check-in"` / `"I-submit ang check-in"`) and updated `_ReviewStep` in [`mood_info_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_info_screen.dart).
+- Fixed `main.dart` ([`main.dart`](../lib/main.dart)) to instantiate `SupabaseMoodCheckInRepository(Supabase.instance.client)` when `AppConfig.hasSharedListings` is true, enabling live Supabase inserts into `public.mood_check_ins`.
+- Added `'mood_submit'` translation key in [`app_copy.dart`](../lib/app/app_copy.dart) (`"Submit check-in"` / `"I-submit ang check-in"`) and updated `_ReviewStep` in [`mood_info_screen.dart`](../lib/features/mood/mood_info_screen.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 108 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Fixed DropdownButtonFormField Place equality assertion
 
-- Implemented `operator ==` and `hashCode` based on `id` in [`Place`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place.dart) so distinct instances with matching IDs are treated as equal.
-- Updated `_CheckInStep` dropdown in [`mood_info_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_info_screen.dart) to validate `validSelectedPlace` against the active places list before building `initialValue`.
+- Implemented `operator ==` and `hashCode` based on `id` in [`Place`](../lib/features/places/place.dart) so distinct instances with matching IDs are treated as equal.
+- Updated `_CheckInStep` dropdown in [`mood_info_screen.dart`](../lib/features/mood/mood_info_screen.dart) to validate `validSelectedPlace` against the active places list before building `initialValue`.
 - Validation: `flutter analyze` clean (**0 issues**), all 108 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Updated Mood Check-in copy from preview prototype to live submission text
 
-- Updated [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) translation keys (`mood_preview_title`, `mood_body`, `mood_privacy`, `mood_consent_body`, `mood_consent_agree`, etc.) from old prototype preview text to active, live check-in copy in both English and Tagalog.
-- Updated widget test assertions in [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart).
+- Updated [`app_copy.dart`](../lib/app/app_copy.dart) translation keys (`mood_preview_title`, `mood_body`, `mood_privacy`, `mood_consent_body`, `mood_consent_agree`, etc.) from old prototype preview text to active, live check-in copy in both English and Tagalog.
+- Updated widget test assertions in [`widget_test.dart`](../test/widget_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 108 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Cleaned up Supabase setup SQL query to remove deferred ETA tables
 
-- Updated master SQL setup query and [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) to remove deferred ETA tables (`public.route_cache` and `public.osrm_usage_logs`).
+- Updated master SQL setup query and [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md) to remove deferred ETA tables (`public.route_cache` and `public.osrm_usage_logs`).
 - Provided clean SQL script containing `places`, `place_photos`, `mood_check_ins`, Realtime publications, and demo seeds.
 - Validation: documentation review and `git diff --check` clean.
 - Remaining: owner executing updated SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Built functional Mood Check-in feature with Supabase and offline queue
 
-- Implemented full 4-step Mood Check-in flow in [`mood_info_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_info_screen.dart) (Step 1: Place Selection, Step 2: Mood Selection, Step 3: Consent & Optional Nickname with Privacy Tip, Step 4: Submission Confirmation).
-- Added [`MoodCheckIn`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_check_in.dart) model and [`SupabaseMoodCheckInRepository`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/mood/mood_check_in_repository.dart) with direct Supabase inserts and `SharedPreferences` offline queueing.
-- Added Section 7 to [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) for `public.mood_check_ins` table schema, indexes, RLS policies, and 90-day retention.
-- Added unit and widget tests in [`mood_check_in_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/mood_check_in_test.dart).
+- Implemented full 4-step Mood Check-in flow in [`mood_info_screen.dart`](../lib/features/mood/mood_info_screen.dart) (Step 1: Place Selection, Step 2: Mood Selection, Step 3: Consent & Optional Nickname with Privacy Tip, Step 4: Submission Confirmation).
+- Added [`MoodCheckIn`](../lib/features/mood/mood_check_in.dart) model and [`SupabaseMoodCheckInRepository`](../lib/features/mood/mood_check_in_repository.dart) with direct Supabase inserts and `SharedPreferences` offline queueing.
+- Added Section 7 to [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) for `public.mood_check_ins` table schema, indexes, RLS policies, and 90-day retention.
+- Added unit and widget tests in [`mood_check_in_test.dart`](../test/mood_check_in_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 108 Flutter tests passed, `git diff --check` clean.
 - Remaining: owner executing SQL script in Supabase SQL Editor.
 
 ### 2026-11-09 — Implemented Pull-to-Refresh for place discovery list
 
-- Added `refresh()` method to [`PlacesRepository`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/places_repository.dart) interface and [`SyncedPlacesRepository`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/synced_places_repository.dart) to force an immediate re-fetch from Supabase and update local cache.
-- Added `fetchPlaces()` to [`PlacesRemoteSource`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/places_remote_source.dart) and [`SupabasePlacesSource`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/supabase_places_source.dart).
-- Wrapped `ListView` in [`PlacesExploreScreen`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/places_explore_screen.dart) with `RefreshIndicator` and wired `onRefresh: _refreshPlaces` in [`tambayan_app.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/tambayan_app.dart).
-- Added unit test in [`synced_places_repository_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/synced_places_repository_test.dart).
+- Added `refresh()` method to [`PlacesRepository`](../lib/features/places/places_repository.dart) interface and [`SyncedPlacesRepository`](../lib/features/places/synced_places_repository.dart) to force an immediate re-fetch from Supabase and update local cache.
+- Added `fetchPlaces()` to [`PlacesRemoteSource`](../lib/features/places/places_remote_source.dart) and [`SupabasePlacesSource`](../lib/features/places/supabase_places_source.dart).
+- Wrapped `ListView` in [`PlacesExploreScreen`](../lib/features/places/places_explore_screen.dart) with `RefreshIndicator` and wired `onRefresh: _refreshPlaces` in [`tambayan_app.dart`](../lib/app/tambayan_app.dart).
+- Added unit test in [`synced_places_repository_test.dart`](../test/synced_places_repository_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 106 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client dataset and legal copy sign-offs.
 
 ### 2026-11-08 — Created bilingual demo Vision & Mission content
 
-- Updated [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) with structured bilingual (English & Tagalog) draft demo text for Vision & Mission based on [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) core project concepts.
+- Updated [`app_copy.dart`](../lib/app/app_copy.dart) with structured bilingual (English & Tagalog) draft demo text for Vision & Mission based on [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md) core project concepts.
 - Vision focuses on being the premier student-centered campus discovery companion in Malinta, Valenzuela City.
 - Mission pillars cover Empowering Student Discovery (PLV Annex & CPAG), Supporting Student Well-Being (budget, atmosphere, hours), and Uplifting Local Campus Businesses.
-- Updated widget test assertions in [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart).
+- Updated widget test assertions in [`widget_test.dart`](../test/widget_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 105 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client final copy sign-offs.
 
 ### 2026-11-08 — Created bilingual demo Privacy Policy and Terms & Conditions content
 
-- Updated [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) with structured bilingual (English & Tagalog) draft demo text for Privacy Policy and Terms & Conditions based on [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md).
+- Updated [`app_copy.dart`](../lib/app/app_copy.dart) with structured bilingual (English & Tagalog) draft demo text for Privacy Policy and Terms & Conditions based on [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md).
 - Privacy Notice covers Data Minimization (no account/registration), Location Privacy (no GPS tracking, campus anchors, Google Maps redirection), and Anonymous Mood Check-ins in consideration of RA 10173.
 - Terms & Conditions covers Purpose & Scope, No In-App Payments/Transactions, Listing Accuracy & Consumer Information in consideration of RA 7394, and External Navigation.
-- Updated [`info_placeholder_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/info_placeholder_screen.dart) for clean multi-paragraph text alignment and updated widget assertions in [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart).
+- Updated [`info_placeholder_screen.dart`](../lib/features/info/info_placeholder_screen.dart) for clean multi-paragraph text alignment and updated widget assertions in [`widget_test.dart`](../test/widget_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 105 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client formal legal review and copy sign-offs.
 
 ### 2026-11-08 — Removed Credits link from sidebar drawer menu
 
-- Removed `drawer-credits` `_NavItem` from [`app_drawer.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/home/app_drawer.dart). [`CreditsScreen`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/credits_screen.dart) remains fully intact and covered by unit/widget tests in [`credits_screen_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/credits_screen_test.dart).
-- Updated widget tests in [`widget_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/widget_test.dart).
+- Removed `drawer-credits` `_NavItem` from [`app_drawer.dart`](../lib/features/home/app_drawer.dart). [`CreditsScreen`](../lib/features/info/credits_screen.dart) remains fully intact and covered by unit/widget tests in [`credits_screen_test.dart`](../test/credits_screen_test.dart).
+- Updated widget tests in [`widget_test.dart`](../test/widget_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 105 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client dataset and legal copy sign-offs.
 
@@ -287,22 +300,22 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-07 — Reduced map place carousel bottom offset by an additional 5px
 
-- Updated `Positioned` bottom offset of `_MapPlaceCarousel` from `20` to `15` in [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart), lowering the carousel by an additional 5px directly above the native bottom-right MapLibre info icon.
-- Updated `screenSize.height - 15` test assertion in [`places_map_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/places_map_test.dart).
+- Updated `Positioned` bottom offset of `_MapPlaceCarousel` from `20` to `15` in [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart), lowering the carousel by an additional 5px directly above the native bottom-right MapLibre info icon.
+- Updated `screenSize.height - 15` test assertion in [`places_map_test.dart`](../test/places_map_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 106 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client dataset and legal copy sign-offs.
 
 ### 2026-11-07 — Lowered map place carousel by 10px above native attribution icon
 
-- Updated `Positioned` bottom offset of `_MapPlaceCarousel` from `30` to `20` in [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart), positioning the carousel 10px lower, just above MapLibre's native bottom-right info icon.
-- Updated `screenSize.height - 20` test assertion in [`places_map_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/places_map_test.dart).
+- Updated `Positioned` bottom offset of `_MapPlaceCarousel` from `30` to `20` in [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart), positioning the carousel 10px lower, just above MapLibre's native bottom-right info icon.
+- Updated `screenSize.height - 20` test assertion in [`places_map_test.dart`](../test/places_map_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 106 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client dataset and legal copy sign-offs.
 
 ### 2026-11-07 — Removed custom map attribution overlay
 
-- Removed the custom floating `_MapAttribution` chip overlay from [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart). MapLibre's native attribution info button at the bottom-right corner (`map.attributionEnabled = true`) remains enabled and functional.
-- Updated [`places_map_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/places_map_test.dart) to verify `map.attributionEnabled` without looking for the removed chip key.
+- Removed the custom floating `_MapAttribution` chip overlay from [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart). MapLibre's native attribution info button at the bottom-right corner (`map.attributionEnabled = true`) remains enabled and functional.
+- Updated [`places_map_test.dart`](../test/places_map_test.dart) to verify `map.attributionEnabled` without looking for the removed chip key.
 - Validation: `flutter analyze` clean (**0 issues**), all 106 Flutter tests passed, `git diff --check` clean.
 - Remaining: await client dataset and legal copy sign-offs.
 
@@ -316,7 +329,7 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-07 — Verified repository state for ETA removal and test suite
 
-- Inspected repository state against [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [ARCHITECTURE.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), and [MVP_PLAN.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md).
+- Inspected repository state against [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md), [ARCHITECTURE.md](../docs/ARCHITECTURE.md), and [MVP_PLAN.md](../docs/MVP_PLAN.md).
 - Confirmed that in-app ETA, OSRM client code, route caching, and `http` dependency were previously **removed from the active codebase** to reduce delivery scope, while Google Maps redirection (`google_maps_directions.dart`) remains the active directions behavior.
 - Synchronized `test/widget_test.dart` for the weekly closed-day label match (`findsAtLeast(1)`).
 - Validation: `flutter analyze` clean (**0 issues**), all 106 Flutter tests passed, `git diff --check` clean.
@@ -332,18 +345,18 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-07 — Added in-app and public third-party credits
 
-- Added [`CREDITS.md`](file:///C:/Users/roger/Downloads/GitHub/commission/CREDITS.md) with the public inventory of map data, routing, platform, font, and content obligations, exact attribution strings, the missing repository licence, and the open ODbL/brand/native-dependency review items.
-- Added [`CreditsScreen`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/info/credits_screen.dart) and wired it into `AppSection`, the drawer (`drawer-credits`), and the `IndexedStack`. It lists OpenStreetMap/ODbL, OpenFreeMap, OpenMapTiles, OSRM/FOSSGIS, Natural Earth, Flutter/Dart, Material Icons, MapLibre, Supabase, the other Dart packages, Fredoka, Nunito, Google Maps, the fictional samples, and the unconfirmed brand artwork.
+- Added [`CREDITS.md`](../CREDITS.md) with the public inventory of map data, routing, platform, font, and content obligations, exact attribution strings, the missing repository licence, and the open ODbL/brand/native-dependency review items.
+- Added [`CreditsScreen`](../lib/features/info/credits_screen.dart) and wired it into `AppSection`, the drawer (`drawer-credits`), and the `IndexedStack`. It lists OpenStreetMap/ODbL, OpenFreeMap, OpenMapTiles, OSRM/FOSSGIS, Natural Earth, Flutter/Dart, Material Icons, MapLibre, Supabase, the other Dart packages, Fredoka, Nunito, Google Maps, the fictional samples, and the unconfirmed brand artwork.
 - The map now shows a visible `© OpenStreetMap contributors · OpenFreeMap · OpenMapTiles` chip. The OpenFreeMap Positron style has no `attribution` metadata, so MapLibre's info button alone showed nothing. The ETA card shows `Road distance: OSRM · © OpenStreetMap contributors` only when route data was used.
-- Added [`app_licenses.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_licenses.dart) and `registerBundledLicenses()`; `main.dart` registers the bundled OFL texts, and `pubspec.yaml` now ships `assets/fonts/OFL-fredoka.txt` and `OFL-nunito.txt`. The in-app licence page shows package notices plus both font licences.
-- Added [`external_links.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/external_links.dart) for the canonical OSM copyright and fix-the-map URLs. No new dependency; `url_launcher` was already present.
+- Added [`app_licenses.dart`](../lib/app/app_licenses.dart) and `registerBundledLicenses()`; `main.dart` registers the bundled OFL texts, and `pubspec.yaml` now ships `assets/fonts/OFL-fredoka.txt` and `OFL-nunito.txt`. The in-app licence page shows package notices plus both font licences.
+- Added [`external_links.dart`](../lib/app/external_links.dart) for the canonical OSM copyright and fix-the-map URLs. No new dependency; `url_launcher` was already present.
 - Updated the README sidebar/credits section, `docs/REFERENCES.md` (OpenFreeMap, OpenMapTiles, Natural Earth, OSRM/FOSSGIS attribution), and `docs/ARCHITECTURE.md` (Credits destination and third-party-credit boundary).
 - Tests: added credits-screen, licence-page, map-chip, and conditional ETA-attribution cases. Validation: `dart format` (only touched files), `flutter analyze` clean, full `flutter test` passing, `git diff --check` clean.
 - Remaining: the cross-session Supabase `cache_hit` proof, owner decisions on a repository `LICENSE`, brand-image ownership, ODbL share-alike review, native/Gradle licence audit, and final in-app ETA approval. No commit was made.
 
 ### 2026-11-07 — Corrected Supabase setup SQL for the shared route cache
 
-- Reworked [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) section 9 so the route-cache script is idempotent and never drops the shared cache. `dest_place_id` is now plain text metadata instead of a foreign key to `places`, and existing tables get an `alter table ... drop constraint` repair.
+- Reworked [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) section 9 so the route-cache script is idempotent and never drops the shared cache. `dest_place_id` is now plain text metadata instead of a foreign key to `places`, and existing tables get an `alter table ... drop constraint` repair.
 - Replaced the broad `FOR ALL` policies with least-privilege `select`/`insert`/`update` policies scoped to `cache_key like 'route:%'`; usage logs are insert-only for the app.
 - Added section 10 with a single copy-paste script covering `places`, `place_photos`, `route_cache`, `osrm_usage_logs`, realtime, the four fictional demo rows, and verification queries. The seed now keeps `location_verified = false` for bundled demo coordinates, matching the project rule that illustrative pins must not enable Directions.
 - Split the realtime `alter publication` statements into separate exception blocks so an already-published `places` table does not skip `place_photos`.
@@ -352,17 +365,17 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-07 — Wired opt-in live ETA validation and bounded OSRM usage
 
-- Added `AppConfig.enableLiveEta` (`bool.fromEnvironment('ENABLE_LIVE_ETA')`, default false). One shared [`OsrmRouteService`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/osrm_route_service.dart) is created lazily in `_TambayanHomeState`, passed through `showPlaceDetails`, and closed in `dispose`. Default builds still show only the local estimate and make no routing or cache calls.
-- [`OsrmRouteService`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/osrm_route_service.dart) now has a 10-second configurable timeout, an in-session memory cache ahead of Supabase, `expires_at` filtering, a repository `User-Agent`, `close()`, and `_asCached` for cache hits. `places_map_screen.dart` no longer creates or accepts an unused service.
-- [`TravelEstimateCard`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/travel_estimate_card.dart) now derives walk/ride minutes and the visible distance line from OSRM's road **distance** via `RouteEstimate.fromDistance`, and ignores stale responses with a request-generation counter. OSRM `duration` is not used for walk/ride because the demo server is car-only.
-- [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) now records the applied cache setup, the current broad `FOR ALL` policies, a least-privilege target policy set, an optional reset section, and the `ENABLE_LIVE_ETA=true` build command. [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), [`MVP_PLAN.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md), and the README were updated to match. In-app ETA stays deferred.
+- Added `AppConfig.enableLiveEta` (`bool.fromEnvironment('ENABLE_LIVE_ETA')`, default false). One shared [`OsrmRouteService`](../lib/features/map/osrm_route_service.dart) is created lazily in `_TambayanHomeState`, passed through `showPlaceDetails`, and closed in `dispose`. Default builds still show only the local estimate and make no routing or cache calls.
+- [`OsrmRouteService`](../lib/features/map/osrm_route_service.dart) now has a 10-second configurable timeout, an in-session memory cache ahead of Supabase, `expires_at` filtering, a repository `User-Agent`, `close()`, and `_asCached` for cache hits. `places_map_screen.dart` no longer creates or accepts an unused service.
+- [`TravelEstimateCard`](../lib/features/places/travel_estimate_card.dart) now derives walk/ride minutes and the visible distance line from OSRM's road **distance** via `RouteEstimate.fromDistance`, and ignores stale responses with a request-generation counter. OSRM `duration` is not used for walk/ride because the demo server is car-only.
+- [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) now records the applied cache setup, the current broad `FOR ALL` policies, a least-privilege target policy set, an optional reset section, and the `ENABLE_LIVE_ETA=true` build command. [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md), [`ARCHITECTURE.md`](../docs/ARCHITECTURE.md), [`MVP_PLAN.md`](../docs/MVP_PLAN.md), and the README were updated to match. In-app ETA stays deferred.
 - Tests: added memory-cache, timeout, road-distance rendering, and stale-response cases. Validation: `dart format`, `flutter analyze` clean, all 114 tests pass, `git diff --check` clean.
 - Remaining: manual proof against the live project and a device build (`ENABLE_LIVE_ETA=true` plus the Supabase defines). Expected: first open logs `osrm_fetch` and writes one cache row; reopen logs `cache_hit`; a campus switch adds one fetch; relaunch hits the cache; total fetches settle near 2 × mapped places; offline falls back locally. No commit was made for this spike, and in-app ETA plus closed-pin marking still need owner decisions.
 
 ### 2026-11-06 — Implemented detail-sheet lazy ETA trigger and cleaned up map screen
 
-- Removed map polyline drawing in [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart) to eliminate map screen clutter when external Google Maps is used for directions.
-- Updated [`travel_estimate_card.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/travel_estimate_card.dart) and [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) to trigger [`OsrmRouteService`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/osrm_route_service.dart) lazily when a place detail sheet opens or when the campus origin changes.
+- Removed map polyline drawing in [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart) to eliminate map screen clutter when external Google Maps is used for directions.
+- Updated [`travel_estimate_card.dart`](../lib/features/places/travel_estimate_card.dart) and [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) to trigger [`OsrmRouteService`](../lib/features/map/osrm_route_service.dart) lazily when a place detail sheet opens or when the campus origin changes.
 - Card displays local Haversine estimates instantly and updates asynchronously to exact OSRM / cached route durations and distance without blocking UI rendering.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: user executing SQL script in Supabase SQL Editor.
@@ -376,77 +389,77 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-06 — Added `drop table if exists` to Supabase route cache SQL migration
 
-- Added `drop table if exists public.route_cache cascade;` to [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md#L375-L435) to fix Postgres error `42703: column "dest_place_id" does not exist` when executing SQL script on a database where `route_cache` already existed without `dest_place_id`.
+- Added `drop table if exists public.route_cache cascade;` to [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md#L375-L435) to fix Postgres error `42703: column "dest_place_id" does not exist` when executing SQL script on a database where `route_cache` already existed without `dest_place_id`.
 - Validation: documentation review against project standards; `git diff --check` clean.
 - Remaining: user executing SQL script in Supabase SQL Editor.
 
 ### 2026-11-06 — Optimized route cache schema and provided complete Supabase setup guide
 
-- Optimized `route_cache` table schema in [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md#L375-L435) to use `cache_key text primary key` for sub-millisecond B-Tree index lookups, and added optional `dest_place_id` metadata tag linked to `places.id`.
-- Passed `destPlaceId: place.id` in [`osrm_route_service.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/osrm_route_service.dart) and [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart) for dashboard querying.
+- Optimized `route_cache` table schema in [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md#L375-L435) to use `cache_key text primary key` for sub-millisecond B-Tree index lookups, and added optional `dest_place_id` metadata tag linked to `places.id`.
+- Passed `destPlaceId: place.id` in [`osrm_route_service.dart`](../lib/features/map/osrm_route_service.dart) and [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart) for dashboard querying.
 - Provided copy-paste SQL setup script and step-by-step instructions for running in Supabase SQL Editor and initiating demo places data for live OSRM ETA testing.
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, `git diff --check` clean.
 - Remaining: user executing SQL script in Supabase SQL Editor.
 
 ### 2026-11-06 — Implemented OSRM route service, Supabase caching, and usage tracking
 
-- Added [`osrm_route_service.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/osrm_route_service.dart): checks Supabase `route_cache` table first, fetches from OSRM demo API on cache miss with custom `User-Agent: KamusTambayApp/1.0`, logs usage to `osrm_usage_logs` table, and falls back gracefully to straight-line geometry on network failure.
-- Integrated `OsrmRouteService` into [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart) to render road-following MapLibre polylines for selected places.
-- Added `public.osrm_usage_logs` analytics schema to [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md#L375-L435) to monitor OSRM requests and cache hits/misses.
-- Added unit & mock HTTP tests in [`osrm_route_service_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/osrm_route_service_test.dart).
+- Added [`osrm_route_service.dart`](../lib/features/map/osrm_route_service.dart): checks Supabase `route_cache` table first, fetches from OSRM demo API on cache miss with custom `User-Agent: KamusTambayApp/1.0`, logs usage to `osrm_usage_logs` table, and falls back gracefully to straight-line geometry on network failure.
+- Integrated `OsrmRouteService` into [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart) to render road-following MapLibre polylines for selected places.
+- Added `public.osrm_usage_logs` analytics schema to [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md#L375-L435) to monitor OSRM requests and cache hits/misses.
+- Added unit & mock HTTP tests in [`osrm_route_service_test.dart`](../test/osrm_route_service_test.dart).
 - Validation: `flutter analyze` clean (**0 issues**), all 110 Flutter tests passed, and `git diff --check` clean.
 - Remaining: apply SQL migration in Supabase SQL editor when ready.
 
 ### 2026-11-06 — Verified ETA feature plan and UI prototype status
 
 - Audited codebase and documentation regarding the OSRM Demo + Route Caching workflow plan and the shipped Flutter UI prototype.
-- Confirmed that the local UI/UX prototype ([`TravelEstimateCard`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/travel_estimate_card.dart), [`RouteEstimate`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/route_estimate.dart), MapLibre polylines) is active, fully functional, and covered by 107 passing tests.
-- Confirmed that the Supabase `public.route_cache` SQL schema, pre-warming strategy, and OSRM policy compliance safeguards remain fully documented in [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md#L375-L435) for Phase 5.
+- Confirmed that the local UI/UX prototype ([`TravelEstimateCard`](../lib/features/places/travel_estimate_card.dart), [`RouteEstimate`](../lib/features/map/route_estimate.dart), MapLibre polylines) is active, fully functional, and covered by 107 passing tests.
+- Confirmed that the Supabase `public.route_cache` SQL schema, pre-warming strategy, and OSRM policy compliance safeguards remain fully documented in [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md#L375-L435) for Phase 5.
 - Validation: `flutter analyze` clean (0 issues), `flutter test` passed 107 tests, `git diff --check` clean.
 - Remaining: await client decision on Phase 5 in-app ETA vs. external Google Maps redirection.
 
 ### 2026-11-06 — Verified repository state for ETA feature plan and prototype
 
 - Audited codebase and documentation regarding the ETA feature plan, domain math, UI prototype, and Supabase route caching setup.
-- Confirmed that the UI/UX prototype ([`TravelEstimateCard`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/travel_estimate_card.dart), [`RouteEstimate`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/route_estimate.dart), MapLibre polylines) is fully built and covered by 107 passing tests, while backend OSRM caching remains documented in [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md).
+- Confirmed that the UI/UX prototype ([`TravelEstimateCard`](../lib/features/places/travel_estimate_card.dart), [`RouteEstimate`](../lib/features/map/route_estimate.dart), MapLibre polylines) is fully built and covered by 107 passing tests, while backend OSRM caching remains documented in [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md).
 - Validation: `flutter analyze` clean (0 issues), `flutter test` passed 107 tests, `git diff --check` clean.
 - Remaining: await client decision on whether to formally approve in-app ETA for Phase 5 or maintain external Google Maps redirection.
 
 ### 2026-11-06 — ETA card redesign and ETA/closed-pin interface prototypes
 
-- Added [`travel_estimate_card.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/travel_estimate_card.dart): a full-width campus pill selector that starts from the campus nearest the place, large walk/ride minute tiles that stack for large or narrow text, a distance line, and a non-traffic disclaimer. Full sentences remain in the semantics tree while the visible tiles stay compact.
-- Replaced the private `_TravelEstimateCard`, `_CampusSegmentSelector`, and `_EtaChip` widgets in [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) with the reusable card and dropped the now-unused map imports.
+- Added [`travel_estimate_card.dart`](../lib/features/places/travel_estimate_card.dart): a full-width campus pill selector that starts from the campus nearest the place, large walk/ride minute tiles that stack for large or narrow text, a distance line, and a non-traffic disclaimer. Full sentences remain in the semantics tree while the visible tiles stay compact.
+- Replaced the private `_TravelEstimateCard`, `_CampusSegmentSelector`, and `_EtaChip` widgets in [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) with the reusable card and dropped the now-unused map imports.
 - Added `RouteEstimate.nearestAnchor` so the card's initial origin and the map's selected-place polyline both start from the campus with the shortest walk instead of always using the first anchor.
 - Closed places with structured hours now render muted map pins and labels at a slightly smaller size with an outline; `PlacesMapScreen.now` allows deterministic open/closed evaluation. Selecting a place draws a straight-line polyline from the nearest campus anchor.
-- Added bilingual `eta_from`, `eta_walk_label`, `eta_ride_label`, and `eta_distance` keys and removed the unused `travel_from` key in [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart).
-- Tests: [`travel_estimate_card_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/travel_estimate_card_test.dart) covers English labels and campus switching at 320×640 with 2.0 text scale plus Tagalog labels; [`route_estimate_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/route_estimate_test.dart) covers nearest-anchor selection.
-- Docs: kept in-app ETA **deferred** in [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) and [`MVP_PLAN.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md) and labelled the shipped UI an unapproved, interface-only prototype with no routing or backend calls; restored the Phase 5 open questions and acceptance criteria. [`SUPABASE_SETUP.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md) now marks the `route_cache` SQL as an unapplied proposal and uses the app's actual campus coordinates.
+- Added bilingual `eta_from`, `eta_walk_label`, `eta_ride_label`, and `eta_distance` keys and removed the unused `travel_from` key in [`app_copy.dart`](../lib/app/app_copy.dart).
+- Tests: [`travel_estimate_card_test.dart`](../test/travel_estimate_card_test.dart) covers English labels and campus switching at 320×640 with 2.0 text scale plus Tagalog labels; [`route_estimate_test.dart`](../test/route_estimate_test.dart) covers nearest-anchor selection.
+- Docs: kept in-app ETA **deferred** in [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md) and [`MVP_PLAN.md`](../docs/MVP_PLAN.md) and labelled the shipped UI an unapproved, interface-only prototype with no routing or backend calls; restored the Phase 5 open questions and acceptance criteria. [`SUPABASE_SETUP.md`](../docs/SUPABASE_SETUP.md) now marks the `route_cache` SQL as an unapplied proposal and uses the app's actual campus coordinates.
 - Validation: `flutter analyze` clean (0 issues), all 107 Flutter tests passed, and `git diff --check` clean (line-ending notices only). The web build was not rerun for this interface-only change.
 - Remaining: the product/service decision for in-app ETA is still open, as is whether closed places should be marked on the map. Final Vision/Mission, Privacy, and Terms copy, official logo art, mood retention/consent, and approved listings remain pending.
 
 ### 2026-11-06 — Centralized responsive layout and large-text coverage
 
-- Added [`app_layout.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_layout.dart) as the shared source for width bands (compact `<360`, regular `360–599`, expanded `>=600`), page margins (16/24), the 600 px readable content cap with a centered gutter, sidebar width (capped at 320), sheet height, and the `>1.3` large-text threshold.
+- Added [`app_layout.dart`](../lib/app/app_layout.dart) as the shared source for width bands (compact `<360`, regular `360–599`, expanded `>=600`), page margins (16/24), the 600 px readable content cap with a centered gutter, sidebar width (capped at 320), sheet height, and the `>1.3` large-text threshold.
 - Migrated the home hub, brand header, sidebar, app chrome, map carousel, place detail/filter sheets, Explore, mood, info placeholders, and onboarding screens to the utility instead of local `MediaQuery`/`LayoutBuilder` calculations.
 - Fixed real 2× text overflows found by the new matrix: the Explore campus row and the filter sheet's reset/apply actions now stack when text is large. The detail fact tiles keep their existing large-text stacking through the shared threshold.
-- Added [`app_layout_test.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/test/app_layout_test.dart) and a widget matrix covering 320×640, 360×800, 390×844, 430×932, and 600×960 at 1.0/1.5/2.0 text scale, plus a compact long-content pass.
-- Updated [`ARCHITECTURE.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), [`MVP_PLAN.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md), and [`PROJECT_BRIEF.md`](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) for the responsive behavior and current test count.
+- Added [`app_layout_test.dart`](../test/app_layout_test.dart) and a widget matrix covering 320×640, 360×800, 390×844, 430×932, and 600×960 at 1.0/1.5/2.0 text scale, plus a compact long-content pass.
+- Updated [`ARCHITECTURE.md`](../docs/ARCHITECTURE.md), [`MVP_PLAN.md`](../docs/MVP_PLAN.md), and [`PROJECT_BRIEF.md`](../docs/PROJECT_BRIEF.md) for the responsive behavior and current test count.
 - Validation on the working tree: `flutter analyze` clean (0 issues), `flutter test` passed 104 tests (102 belong to this commit; the other 2 are the uncommitted route-estimate tests), `flutter build web --base-href /campus-tambayan-finder/` succeeded, and `git diff --check` reported no whitespace errors (only line-ending notices).
 - Committed separately from the in-progress route-estimate/closed-pin work, which remains uncommitted. Final Vision/Mission, Privacy, and Terms copy, official logo art, and the other open client decisions remain pending.
 
 ### 2026-11-06 — Prototyped ETA / travel estimate UI and map route visualization
 
-- Created [`route_estimate.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/route_estimate.dart) for Haversine distance, walking ETA (~4.5 km/h), and riding/tricycle ETA (~18 km/h + 1m buffer) calculations from campus anchors (PLV Annex / CPAG) to place destinations.
-- Added `_TravelEstimateCard` to [`place_detail_sheet.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/places/place_detail_sheet.dart) with campus origin selector (PLV Annex vs. CPAG), walk/ride time chips, and non-traffic disclaimers. (Later replaced by the reusable `TravelEstimateCard` and the `eta_*` copy keys.)
-- Updated [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart) to render MapLibre blue route polylines (`LineOptions`) connecting campus anchor coordinates to selected place markers.
-- Added bilingual translation keys (`travel_time`, `travel_from`, `eta_walk`, `eta_ride`, `eta_disclaimer`) to [`app_copy.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/app/app_copy.dart) and unit tests to `test/route_estimate_test.dart`.
-- Updated [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md) and [MVP_PLAN.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md).
+- Created [`route_estimate.dart`](../lib/features/map/route_estimate.dart) for Haversine distance, walking ETA (~4.5 km/h), and riding/tricycle ETA (~18 km/h + 1m buffer) calculations from campus anchors (PLV Annex / CPAG) to place destinations.
+- Added `_TravelEstimateCard` to [`place_detail_sheet.dart`](../lib/features/places/place_detail_sheet.dart) with campus origin selector (PLV Annex vs. CPAG), walk/ride time chips, and non-traffic disclaimers. (Later replaced by the reusable `TravelEstimateCard` and the `eta_*` copy keys.)
+- Updated [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart) to render MapLibre blue route polylines (`LineOptions`) connecting campus anchor coordinates to selected place markers.
+- Added bilingual translation keys (`travel_time`, `travel_from`, `eta_walk`, `eta_ride`, `eta_disclaimer`) to [`app_copy.dart`](../lib/app/app_copy.dart) and unit tests to `test/route_estimate_test.dart`.
+- Updated [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md) and [MVP_PLAN.md](../docs/MVP_PLAN.md).
 - Validation: `flutter analyze` clean (**0 issues**), all 82 Flutter tests passed, and `git diff --check` clean.
 - Remaining: await client feedback and dataset.
 
 ### 2026-11-06 — Implemented closed shops visual pin styling on the map
 
-- Updated `_PlacesMapState` in [`places_map_screen.dart`](file:///C:/Users/roger/Downloads/GitHub/commission/lib/features/map/places_map_screen.dart) to evaluate open/closed status in Asia/Manila time (`UTC+8`).
+- Updated `_PlacesMapState` in [`places_map_screen.dart`](../lib/features/map/places_map_screen.dart) to evaluate open/closed status in Asia/Manila time (`UTC+8`).
 - Rendered closed shop map pins in muted slate grey (`AppColors.mutedInk`) with 8px radius and subtle outline (`AppColors.outline`), differentiating them from open shops in active blue (`AppColors.primary`).
 - Added `now` clock parameter to `PlacesMapScreen` for deterministic status evaluation in tests.
 - Validation: `flutter analyze` clean (**0 issues**), all 80 Flutter tests passed, and `git diff --check` passed.
@@ -461,21 +474,21 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ### 2026-11-06 — Completed project-wide implementation audit and progress roadmap
 
-- Conducted a full scan of code (`lib/`, `test/`) and documentation ([MVP_PLAN.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md), [PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [CONCEPT_AND_FOLLOW_UP_ANSWERS.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/CONCEPT_AND_FOLLOW_UP_ANSWERS.md)).
+- Conducted a full scan of code (`lib/`, `test/`) and documentation ([MVP_PLAN.md](../docs/MVP_PLAN.md), [PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md), [CONCEPT_AND_FOLLOW_UP_ANSWERS.md](../docs/CONCEPT_AND_FOLLOW_UP_ANSWERS.md)).
 - Categorized all remaining unimplemented items into actionable tasks ready for immediate development vs. items blocked by client data or approvals.
 - Validation: documentation audit against project standards; `git diff --check` clean.
 - Remaining: await client feedback and dataset.
 
 ### 2026-11-06 — Added Supabase route caching setup guide for Phase 5 ETA
 
-- Added `public.route_cache` SQL schema, RLS policies, index creation, and pre-warming guide to [SUPABASE_SETUP.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/SUPABASE_SETUP.md).
+- Added `public.route_cache` SQL schema, RLS policies, index creation, and pre-warming guide to [SUPABASE_SETUP.md](../docs/SUPABASE_SETUP.md).
 - Recomended deferring Flutter code implementation until real 15–20 establishment coordinates are provided by the client.
 - Validation: documentation review against project standards; `git diff --check` clean.
 - Remaining: await client decision on Phase 5 ETA implementation.
 
 ### 2026-11-06 — Documented OSRM route caching plan for Phase 5 ETA
 
-- Updated project documentation ([PROJECT_BRIEF.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/PROJECT_BRIEF.md), [MVP_PLAN.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/MVP_PLAN.md), [ARCHITECTURE.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/ARCHITECTURE.md), and [REFERENCES.md](file:///C:/Users/roger/Downloads/GitHub/commission/docs/REFERENCES.md)) with the OSRM public demo routing + Supabase PostgreSQL route caching architecture.
+- Updated project documentation ([PROJECT_BRIEF.md](../docs/PROJECT_BRIEF.md), [MVP_PLAN.md](../docs/MVP_PLAN.md), [ARCHITECTURE.md](../docs/ARCHITECTURE.md), and [REFERENCES.md](../docs/REFERENCES.md)) with the OSRM public demo routing + Supabase PostgreSQL route caching architecture.
 - Documented 4-decimal-degree coordinate rounding, 40–80 pre-warmed campus routes, MapLibre GeoJSON `LineLayer` polyline rendering, custom `User-Agent` requirements, and fallback straight-line ETA heuristics.
 - Validation: documentation review against project standards; `git diff --check` clean.
 - Remaining: await client decision on Phase 5 ETA implementation.
