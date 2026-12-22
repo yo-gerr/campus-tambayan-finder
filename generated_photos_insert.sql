@@ -1,0 +1,26 @@
+-- Supabase Place Photos Gallery Insert Script
+insert into public.place_photos (place_id, "photoUrl", "photoAsset", "sortOrder", "isCover") values
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/cover.jpg', 'assets/photos/sample-dons-coffeelicious/cover.jpg', 0, true),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_1.jpg', 'assets/photos/sample-dons-coffeelicious/photo_1.jpg', 1, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_2.jpg', 'assets/photos/sample-dons-coffeelicious/photo_2.jpg', 2, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_3.jpg', 'assets/photos/sample-dons-coffeelicious/photo_3.jpg', 3, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_4.jpg', 'assets/photos/sample-dons-coffeelicious/photo_4.jpg', 4, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_5.jpg', 'assets/photos/sample-dons-coffeelicious/photo_5.jpg', 5, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_6.jpg', 'assets/photos/sample-dons-coffeelicious/photo_6.jpg', 6, false),
+  ('sample-dons-coffeelicious', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-dons-coffeelicious/photo_7.jpg', 'assets/photos/sample-dons-coffeelicious/photo_7.jpg', 7, false),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/cover.jpg', 'assets/photos/sample-uyu-cha/cover.jpg', 0, true),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/photo_1.jpg', 'assets/photos/sample-uyu-cha/photo_1.jpg', 1, false),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/photo_2.jpg', 'assets/photos/sample-uyu-cha/photo_2.jpg', 2, false),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/photo_3.jpg', 'assets/photos/sample-uyu-cha/photo_3.jpg', 3, false),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/photo_4.jpg', 'assets/photos/sample-uyu-cha/photo_4.jpg', 4, false),
+  ('sample-uyu-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-uyu-cha/photo_5.jpg', 'assets/photos/sample-uyu-cha/photo_5.jpg', 5, false),
+  ('sample-ai-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-ai-cha/cover.jpg', 'assets/photos/sample-ai-cha/cover.jpg', 0, true),
+  ('sample-ai-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-ai-cha/photo_1.jpg', 'assets/photos/sample-ai-cha/photo_1.jpg', 1, false),
+  ('sample-ai-cha', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-ai-cha/photo_2.jpg', 'assets/photos/sample-ai-cha/photo_2.jpg', 2, false),
+  ('sample-nganibaya-eatery', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-nganibaya-eatery/cover.jpg', 'assets/photos/sample-nganibaya-eatery/cover.jpg', 0, true),
+  ('sample-nganibaya-eatery', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-nganibaya-eatery/photo_1.jpg', 'assets/photos/sample-nganibaya-eatery/photo_1.jpg', 1, false),
+  ('sample-nganibaya-eatery', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-nganibaya-eatery/photo_2.jpg', 'assets/photos/sample-nganibaya-eatery/photo_2.jpg', 2, false),
+  ('sample-izza-snack', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-izza-snack/cover.jpg', 'assets/photos/sample-izza-snack/cover.jpg', 0, true),
+  ('sample-izza-snack', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-izza-snack/photo_1.jpg', 'assets/photos/sample-izza-snack/photo_1.jpg', 1, false),
+  ('sample-izza-snack', 'https://YOUR-PROJECT.supabase.co/storage/v1/object/public/places-photos/sample-izza-snack/photo_2.jpg', 'assets/photos/sample-izza-snack/photo_2.jpg', 2, false)
+on conflict (place_id, "sortOrder") do update set "photoUrl" = excluded."photoUrl";
