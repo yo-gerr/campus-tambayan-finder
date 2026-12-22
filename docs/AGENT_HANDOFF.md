@@ -4,6 +4,13 @@ Shared, version-controlled handoff notes for agents working in this repository. 
 
 ## Latest
 
+### 2026-12-22 — Tracked previously ignored project files
+
+- Pushed the local-only `feature/mood-place-preview` branch (`8b13c83`) to `origin`, so every local branch now also exists on GitHub.
+- Removed `generated_photos_insert.sql` and `docs/CONCEPT_AND_FOLLOW_UP_ANSWERS.md` from [`.gitignore`](../.gitignore) and committed both. The concept file's header now describes it as a tracking copy kept with the brief instead of a local-only file.
+- Removed `gradlew`, `gradlew.bat`, and `gradle-wrapper.jar` from [`android/.gitignore`](../android/.gitignore) so a fresh clone can build Android without regenerating the Gradle wrapper; `android/local.properties` stays ignored because Flutter recreates it per machine.
+- Validation: a fresh clone of `origin/master` (185 tracked files) ran `flutter pub get`, passed all **115** tests, and built `app-debug.apk` using the tracked Gradle wrapper. Running `gradlew.bat` directly still needs `JAVA_HOME`; Flutter finds the JDK itself. The only ignored entries left in the working copy are regenerable tool output (`.dart_tool/`, `build/`, `android/.gradle/`, `node_modules/`, IDE files) and `android/local.properties`.
+
 ### 2026-12-15 — Renamed the project identity to Kumus Tambay
 
 - Owner approved **Option B**: rename local folder, GitHub repository, Dart package, and Android application ID, accepting a fresh install on demo devices.
